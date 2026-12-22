@@ -54,6 +54,12 @@ LIBERO-PRO, LIBERO-Plus, LIBERO-MAX, RoboCasa365 and RoboDojo each need their ow
 
 ## Run
 
+One LIBERO scene, with nothing more than the install above and a Claude Code login:
+
+```bash
+rua-rsi run --suite libero_object --task 0 --mode rsi --backend claude --timeout-min 40 --real-min 30
+```
+
 One held-out LIBERO-MAX scene with each method:
 
 ```bash
