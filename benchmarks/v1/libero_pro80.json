@@ -1,0 +1,482 @@
+[
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_swap",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_spatial_task",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_swap",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_object_task",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_swap",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_goal_task",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_swap",
+  "task": 9,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 0,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 1,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 2,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 3,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 4,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 5,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 6,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 7,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 8,
+  "init": 0
+ },
+ {
+  "benchmark": "libero_pro",
+  "suite": "libero_10_task",
+  "task": 9,
+  "init": 0
+ }
+]

@@ -1,0 +1,83 @@
+{
+ "run": "hang_mugs_astra_p4@se3real_v2_1022",
+ "backend": "codex",
+ "model": "openai.gpt-6-astra",
+ "minutes_limit": 90.0,
+ "own_world_successes": 0,
+ "practice": [
+  {
+   "perturb_seed": null,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 659,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 665,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 670,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 655,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "selection": {
+  "scripted_dry_runs": {
+   "task": "hang_mugs",
+   "own": [
+    0,
+    4
+   ],
+   "cross": [
+    0,
+    18
+   ],
+   "twin": {
+    "success": false,
+    "steps": 658,
+    "details": {},
+    "status": "finished",
+    "error": []
+   },
+   "world_hosted": [
+    0,
+    18
+   ],
+   "score": 0.0,
+   "median_steps": null
+  },
+  "stage2_rehearsals_on_twin": {
+   "success": 3,
+   "trials": 3,
+   "steps_of_successes": [
+    701,
+    698,
+    1889
+   ],
+   "minutes_of_successes": [
+    13.2,
+    13.5,
+    31.2
+   ],
+   "stage2_agent": "Claude Opus 5.5"
+  }
+ },
+ "stage": "RUA-RSI v2 stage 1: world built from the first real frames only (no depth); harness and skills developed and tested in that world"
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "change": "Guarded carrying and placement",
+  "predicted_fixed": [
+   "rc_composite_unseen_CategorizeCondiments_s2009_s0"
+  ],
+  "now_successful": [],
+  "held": "0/1"
+ },
+ {
+  "change": "Bounded pose-following hinge arc",
+  "predicted_fixed": [],
+  "now_successful": [],
+  "held": "0/0"
+ },
+ {
+  "change": "Finish a reachable exit",
+  "predicted_fixed": [
+   "rc_atomic_PickPlaceCounterToStove_s2001_s0"
+  ],
+  "now_successful": [],
+  "held": "0/1"
+ }
+]

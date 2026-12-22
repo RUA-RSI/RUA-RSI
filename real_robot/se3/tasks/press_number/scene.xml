@@ -1,0 +1,45 @@
+<mujoco>
+  <worldbody>
+    <!-- Table top at z = 0 -->
+    <body name="table" pos="0.30 -0.30 -0.02">
+      <geom type="box" size="0.35 0.65 0.02" rgba="0.82 0.82 0.80 1" friction="0.9 0.005 0.0001"/>
+    </body>
+
+    <!-- Left button (light green cap, card 9 behind it) -->
+    <body name="left_button" pos="0.341 -0.011 0">
+      <geom type="cylinder" size="0.04 0.02" pos="0 0 0.02" rgba="0.08 0.08 0.08 1" contype="0" conaffinity="0"/>
+      <body name="left_button_cap">
+        <joint name="left_button_press" type="slide" axis="0 0 1" range="-0.006 0" stiffness="600" damping="3"/>
+        <geom type="cylinder" size="0.033 0.008" pos="0 0 0.048" rgba="0.46 0.65 0.44 1" mass="0.03"/>
+      </body>
+    </body>
+
+    <!-- Middle button (teal cap, card 1 behind it) -->
+    <body name="middle_button" pos="0.345 -0.315 0">
+      <geom type="cylinder" size="0.04 0.02" pos="0 0 0.02" rgba="0.08 0.08 0.08 1" contype="0" conaffinity="0"/>
+      <body name="middle_button_cap">
+        <joint name="middle_button_press" type="slide" axis="0 0 1" range="-0.006 0" stiffness="600" damping="3"/>
+        <geom type="cylinder" size="0.033 0.008" pos="0 0 0.048" rgba="0.05 0.58 0.55 1" mass="0.03"/>
+      </body>
+    </body>
+
+    <!-- Right button (blue cap, confirm button, no card) -->
+    <body name="right_button" pos="0.327 -0.636 0">
+      <geom type="cylinder" size="0.04 0.02" pos="0 0 0.02" rgba="0.08 0.08 0.08 1" contype="0" conaffinity="0"/>
+      <body name="right_button_cap">
+        <joint name="right_button_press" type="slide" axis="0 0 1" range="-0.006 0" stiffness="600" damping="3"/>
+        <geom type="cylinder" size="0.033 0.008" pos="0 0 0.048" rgba="0.05 0.42 0.68 1" mass="0.03"/>
+      </body>
+    </body>
+
+    <!-- Number card '9' behind left button -->
+    <body name="card_9" pos="0.489 -0.033 0.002">
+      <geom type="box" size="0.045 0.030 0.002" rgba="0.72 0.65 0.55 1" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- Number card '1' behind middle button -->
+    <body name="card_1" pos="0.477 -0.324 0.002">
+      <geom type="box" size="0.045 0.020 0.002" rgba="0.72 0.65 0.55 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+</mujoco>

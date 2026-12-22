@@ -1,0 +1,176 @@
+{
+  "objects": [
+    {
+      "name": "wooden board",
+      "pixel_topdown": [
+        305,
+        214
+      ],
+      "xyz": [
+        0.49,
+        -0.275,
+        0.006
+      ],
+      "size_m": [
+        0.064,
+        0.264,
+        0.012
+      ],
+      "evidence": "Tan rectangular base with five progressively taller pegs. Wrist-left base spans u450..640,v230..274; wrist-right u0..145,v220..266. No readable digits.",
+      "measured_with": "Both exact wrist ray geometry; approximate dimensions, board top uncertain 5 mm"
+    },
+    {
+      "name": "D destination left-end peg",
+      "pixel_topdown": [
+        276,
+        212
+      ],
+      "xyz": [
+        0.49,
+        -0.17,
+        0.029
+      ],
+      "size_m": [
+        0.008,
+        0.008,
+        0.017
+      ],
+      "evidence": "Leftmost short tan peg; wrist-left tip (484,234), foot approximately (480,246). Near left arm. Outside right frame.",
+      "measured_with": "wrist-left plane at estimated tip height; x uncertain 15 mm"
+    },
+    {
+      "name": "A auxiliary peg",
+      "pixel_topdown": [
+        290,
+        210
+      ],
+      "xyz": [
+        0.49,
+        -0.225,
+        0.04
+      ],
+      "size_m": [
+        0.008,
+        0.008,
+        0.028
+      ],
+      "evidence": "Second peg from left; wrist-left tip (531,227), foot (517,248); outside right frame.",
+      "measured_with": "wrist-left, height inferred"
+    },
+    {
+      "name": "S source peg",
+      "pixel_topdown": [
+        305,
+        207
+      ],
+      "xyz": [
+        0.49,
+        -0.281,
+        0.041
+      ],
+      "size_m": [
+        0.008,
+        0.008,
+        0.029
+      ],
+      "evidence": "Center peg protrudes through teal top. Wrist-left tip (581,221), wrist-right tip (13,206).",
+      "measured_with": "two exact wrist rays triangulated, closest-ray gap 9 mm"
+    },
+    {
+      "name": "fourth peg",
+      "pixel_topdown": [
+        318,
+        208
+      ],
+      "xyz": [
+        0.49,
+        -0.326,
+        0.049
+      ],
+      "size_m": [
+        0.008,
+        0.008,
+        0.037
+      ],
+      "evidence": "Tall empty peg right of stack. Wrist-left tip (625,215), right (50,199).",
+      "measured_with": "two wrist rays, gap 10 mm"
+    },
+    {
+      "name": "fifth peg",
+      "pixel_topdown": [
+        333,
+        204
+      ],
+      "xyz": [
+        0.49,
+        -0.38,
+        0.061
+      ],
+      "size_m": [
+        0.008,
+        0.008,
+        0.049
+      ],
+      "evidence": "Right-end tallest peg; right wrist tip (94,187); off left wrist frame.",
+      "measured_with": "wrist-right ray and extrapolated board row; uncertain 15 mm"
+    },
+    {
+      "name": "red largest piece",
+      "pixel_topdown": [
+        305,
+        213
+      ],
+      "xyz": [
+        0.49,
+        -0.281,
+        0.0165
+      ],
+      "size_m": [
+        0.05,
+        0.05,
+        0.009
+      ],
+      "evidence": "Red bottom square, left wrist u538..598,v233..265, right u0..56,v214..249. Central hole occluded.",
+      "measured_with": "wrist silhouettes; thickness uncertain 3 mm"
+    },
+    {
+      "name": "purple medium piece",
+      "pixel_topdown": [
+        304,
+        211
+      ],
+      "xyz": [
+        0.49,
+        -0.281,
+        0.0255
+      ],
+      "size_m": [
+        0.043,
+        0.043,
+        0.009
+      ],
+      "evidence": "Purple/blue middle rounded piece, left wrist u543..596,v225..253; right u0..47,v208..232.",
+      "measured_with": "both wrist silhouettes; partly occluded"
+    },
+    {
+      "name": "teal smallest piece",
+      "pixel_topdown": [
+        305,
+        209
+      ],
+      "xyz": [
+        0.49,
+        -0.281,
+        0.0345
+      ],
+      "size_m": [
+        0.036,
+        0.036,
+        0.009
+      ],
+      "evidence": "Teal top rounded square with tan peg visible in hole. Left wrist u544..605,v211..246; right u0..42,v196..226. No digits or text established.",
+      "measured_with": "both wrist images, top height ~0.039 from peg triangulation"
+    }
+  ],
+  "plan_summary": "Three pieces, five pegs. Target D is leftmost/shortest, nearest left arm. Seven legal transfers using A second from left and S center: teal S>D; purple S>A; teal D>A; red S>D; teal A>S; purple A>D; teal S>D. Confirm identities and actual sizes/heights in fresh close wrist views before contact. Coordinates are scouting estimates, not contact targets."
+}

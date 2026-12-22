@@ -1,0 +1,6 @@
+{
+ "task": "hang_mugs",
+ "max_steps": 3600,
+ "instruction": "Hang all the mugs on the wooden mug rack, each by its handle on one of the rack's pegs, and let go of them. Then bring both arms back to their start pose.",
+ "source": "robodojo task-05 recording, first frames only"
+}

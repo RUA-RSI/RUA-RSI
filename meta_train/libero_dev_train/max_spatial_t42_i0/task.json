@@ -1,0 +1,8 @@
+{
+ "benchmark": "libero_max",
+ "suite": "libero_spatial",
+ "task": 42,
+ "init": 0,
+ "instruction": "pick up the darkcolored vessel situated adjacent to the dish and set it atop the dish",
+ "cases": "benchmarks/v1/libero_max100.json"
+}

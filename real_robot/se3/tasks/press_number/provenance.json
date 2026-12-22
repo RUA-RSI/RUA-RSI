@@ -1,0 +1,81 @@
+{
+ "run": "press_number_gemini_b1@se3real_v2_1021b",
+ "backend": "local",
+ "model": "gemini-4-argon",
+ "minutes_limit": 90.0,
+ "own_world_successes": 4,
+ "practice": [
+  {
+   "perturb_seed": null,
+   "success": true,
+   "first_success_step": 570,
+   "steps_used": 598,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": true,
+   "first_success_step": 568,
+   "steps_used": 595,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": true,
+   "first_success_step": 564,
+   "steps_used": 592,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": true,
+   "first_success_step": 566,
+   "steps_used": 594,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "selection": {
+  "task": "press_number",
+  "own": [
+   4,
+   4
+  ],
+  "cross": [
+   12,
+   17
+  ],
+  "twin": {
+   "success": true,
+   "steps": 474,
+   "details": {
+    "presses": [
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "blue",
+     "teal",
+     "blue"
+    ],
+    "failed": null
+   },
+   "status": "finished"
+  },
+  "world_hosted": [
+   11,
+   17
+  ],
+  "score": 0.853,
+  "median_steps": 469
+ },
+ "stage": "RUA-RSI v2 stage 1: world built from the first real frames only (no depth); harness and skills developed and tested in that world"
+}

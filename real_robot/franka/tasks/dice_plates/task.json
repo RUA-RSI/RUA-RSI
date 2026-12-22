@@ -1,0 +1,6 @@
+{
+ "task": "dice_plates",
+ "instruction": "Plates stand on the table in one or more stacks, and a die lies on the table. Find out how many plates there are in\ntotal (all stacks together). Then turn the die so that the face with that number of dots faces up.\n\nSuccess: The die rests on the table, not on a plate, with the face showing as many dots as there are plates facing up.\nGripper open, arm back in the start posture.\n\nScene variation: In every episode the die's position (anywhere on the table) and orientation are randomized, and so are the number of\nplate stacks, the number of plates in each stack and the position of each stack. The total number of plates is always\nbetween 1 and 6. The first side frame shows one such layout: two stacks and one die.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording dice_plates"
+}

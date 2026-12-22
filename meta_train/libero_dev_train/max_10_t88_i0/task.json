@@ -1,0 +1,8 @@
+{
+ "benchmark": "libero_max",
+ "suite": "libero_10",
+ "task": 88,
+ "init": 0,
+ "instruction": "put both the alphabet soup and the tomato sauce in the basket but leave space for the bread",
+ "cases": "benchmarks/v1/libero_max100.json"
+}

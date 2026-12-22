@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_pro",
+ "suite": "libero_object_task",
+ "task": 3,
+ "init": 0,
+ "instruction": "pick the ketchup and place it in the basket"
+}

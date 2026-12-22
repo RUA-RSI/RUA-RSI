@@ -1,0 +1,100 @@
+{
+ "run": "hanoi_astra_b2@se3real_v2_1021b",
+ "backend": "codex",
+ "model": "openai.gpt-6-astra",
+ "minutes_limit": 50.0,
+ "own_world_successes": 0,
+ "practice": [
+  {
+   "perturb_seed": null,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 190,
+   "policy": "error",
+   "error": "RuntimeError: grip opening collapsed during lift: inspect slip before carry"
+  },
+  {
+   "perturb_seed": 1,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 57,
+   "policy": "error",
+   "error": "RuntimeError: measure S requires camera inspection"
+  },
+  {
+   "perturb_seed": 2,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 57,
+   "policy": "error",
+   "error": "RuntimeError: measure S requires camera inspection"
+  },
+  {
+   "perturb_seed": 3,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 57,
+   "policy": "error",
+   "error": "RuntimeError: measure D requires camera inspection"
+  }
+ ],
+ "selection": {
+  "stage2_rehearsals_on_twin": {
+   "success": 5,
+   "trials": 5,
+   "steps_of_successes": [
+    1842,
+    2686,
+    3629,
+    2327,
+    2075
+   ],
+   "minutes_of_successes": [
+    14.2,
+    33.2,
+    44.9,
+    25.6,
+    20.2
+   ],
+   "stage2_agent": "Claude Opus 5.5"
+  },
+  "scripted_test_plan": {
+   "task": "hanoi",
+   "own": [
+    0,
+    4
+   ],
+   "cross": [
+    0,
+    0
+   ],
+   "twin": {
+    "success": false,
+    "steps": 64,
+    "details": {
+     "moves": [],
+     "violation": null,
+     "on_peg": {
+      "red": 2,
+      "blue": 2,
+      "teal": 2
+     },
+     "target_peg": 0
+    },
+    "status": "error",
+    "error": [
+     "RuntimeError: measure A requires camera inspection"
+    ],
+    "n_moves": 0,
+    "on_target": 0
+   },
+   "world_hosted": [
+    0,
+    0
+   ],
+   "score": 0.0,
+   "median_steps": null
+  }
+ },
+ "stage": "RUA-RSI v2 stage 1: world built from the first real frames only (no depth); harness and skills developed and tested in that world"
+}

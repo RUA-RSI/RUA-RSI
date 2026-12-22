@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_plus",
+ "suite": "libero_goal",
+ "task": 803,
+ "init": 0,
+ "instruction": "open the top layer of the drawer and put the bowl inside"
+}

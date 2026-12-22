@@ -1,0 +1,60 @@
+{
+ "steps_used": 0,
+ "steps_left": 5600,
+ "source": "real recording, frame 0 (t = -0.002 s)",
+ "left": {
+  "eef_pos": [
+   0.25439,
+   0.0038,
+   0.1687
+  ],
+  "eef_quat_wxyz": [
+   0.69205,
+   -0.01704,
+   0.72164,
+   -0.00074
+  ],
+  "yaw": 1.5944,
+  "joints": [
+   -0.00286,
+   0.01354,
+   0.02346,
+   -0.05207,
+   -0.02537,
+   -0.02575
+  ],
+  "gripper_opening": 0.0939,
+  "gripper_command": "open"
+ },
+ "right": {
+  "eef_pos": [
+   0.2545,
+   -0.61158,
+   0.15576
+  ],
+  "eef_quat_wxyz": [
+   0.67914,
+   0.00685,
+   0.73398,
+   -0.00043
+  ],
+  "yaw": 1.5602,
+  "joints": [
+   0.00324,
+   0.0082,
+   0.00782,
+   -0.07725,
+   0.01316,
+   0.00973
+  ],
+  "gripper_opening": 0.0939,
+  "gripper_command": "open"
+ },
+ "eef_pos": [
+  0.2545,
+  -0.61158,
+  0.15576
+ ],
+ "gripper_command": "open",
+ "gripper_opening_m": 0.0939
+}

@@ -1,0 +1,23 @@
+--- a/libero/libero/envs/env_wrapper.py
++++ b/libero/libero/envs/env_wrapper.py
+@@ -102,7 +102,7 @@
+     'mapsize' must be a power of two.
+     """
+     assert (mapsize & (mapsize - 1) == 0)
+-    maparray = np.empty((mapsize, mapsize), dtype=np.float_)
++    maparray = np.empty((mapsize, mapsize), dtype=np.float64)
+     maparray[0, 0] = 0
+     stepsize = mapsize
+     wibble = 100
+@@ -150,7 +150,10 @@
+     x = np.array(x) / 255.
+     max_val = x.max()
+     height_x, weight_x = x.shape[0], x.shape[1]
+-    x += c[0] * plasma_fractal(wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]
++    mapsize = 256  # the fractal must cover the image (images above 256 px failed); as in the imagecorruptions package
++    while mapsize < max(height_x, weight_x):
++        mapsize *= 2
++    x += c[0] * plasma_fractal(mapsize=mapsize, wibbledecay=c[1])[:height_x, :weight_x][..., np.newaxis]
+     return np.clip(x * max_val / (max_val + c[0]), 0, 1) * 255
+ 
+ def glass_blur(x, severity=1):

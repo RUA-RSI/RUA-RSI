@@ -1,0 +1,119 @@
+{
+ "objects": [
+  {
+   "name": "cup_left",
+   "pixel_topdown": [
+    215,
+    240
+   ],
+   "xyz": [
+    0.378,
+    -0.002,
+    0.0
+   ],
+   "size_m": [
+    0.078,
+    0.078,
+    0.097
+   ],
+   "evidence": "yellow plastic cup, closed base with ring facing up (upside down), lip at the rim on the table; nearest the left arm; directly in front of left gripper in wrist_left (u~318, top ellipse v~188-250); fitted (wrist_left silhouette): top diameter ~7.8 cm, rim ~9 cm, height 0.095-0.10 m",
+   "measured_with": "triangulated cup-top centre topdown (215,240) + wrist_left (318,222): (0.389,0.008,0.093); plane z=0.09 in wrist_left (0.37,0.00)"
+  },
+  {
+   "name": "cup_middle",
+   "pixel_topdown": [
+    306,
+    234
+   ],
+   "xyz": [
+    0.395,
+    -0.275,
+    0.0
+   ],
+   "size_m": [
+    0.078,
+    0.078,
+    0.097
+   ],
+   "evidence": "yellow upside-down cup, middle; only partly visible at the image edges of the wrist cameras; fitted (wrist_left silhouette): top diameter ~7.8 cm, rim ~9 cm, height 0.095-0.10 m",
+   "measured_with": "topdown only, plane z=0.09 (0.40-0.42,-0.273); 2-5 cm uncertain"
+  },
+  {
+   "name": "cup_right",
+   "pixel_topdown": [
+    394,
+    240
+   ],
+   "xyz": [
+    0.352,
+    -0.553,
+    0.0
+   ],
+   "size_m": [
+    0.078,
+    0.078,
+    0.097
+   ],
+   "evidence": "yellow upside-down cup nearest the right arm; in wrist_right at u~220, v~217-285 (top); fitted (wrist_left silhouette): top diameter ~7.8 cm, rim ~9 cm, height 0.095-0.10 m",
+   "measured_with": "triangulated topdown (394,240) + wrist_right (220,250): (0.370,-0.550,0.085)"
+  },
+  {
+   "name": "block_dark_blue",
+   "pixel_topdown": [
+    229,
+    206
+   ],
+   "xyz": [
+    0.51,
+    0.01,
+    0.0125
+   ],
+   "size_m": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "evidence": "small dark/navy blue cube (rgb ~30,71,104), leftmost block (nearest the left arm), behind cup_left",
+   "measured_with": "topdown only: plane z=0.012 gives (0.59,0.019); topdown reads ~8-10 cm too far in x for cyan/green vs the wrist cams, so corrected to x~0.51 (0.47-0.55 plausible)"
+  },
+  {
+   "name": "block_cyan",
+   "pixel_topdown": [
+    306,
+    202
+   ],
+   "xyz": [
+    0.515,
+    -0.29,
+    0.0125
+   ],
+   "size_m": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "evidence": "small light-blue/cyan cube (topdown rgb ~69,101,116; greener than the dark blue), middle block; seen in wrist_left (545,207) and wrist_right (55,211)",
+   "measured_with": "wrist_left plane z=0.012 (0.524,-0.279); wrist_right (0.505,-0.310); topdown (0.599,-0.272)"
+  },
+  {
+   "name": "block_green",
+   "pixel_topdown": [
+    383,
+    205
+   ],
+   "xyz": [
+    0.475,
+    -0.57,
+    0.0125
+   ],
+   "size_m": [
+    0.022,
+    0.022,
+    0.022
+   ],
+   "evidence": "small olive/lime green cube, rightmost block; seen in wrist_right (278,229)",
+   "measured_with": "wrist_right plane z=0.012 (0.474,-0.570); topdown (0.574,-0.564)"
+  }
+ ],
+ "plan_summary": "Mapping (left to right): cup_left covers block_dark_blue, cup_middle covers block_cyan, cup_right covers block_green. Cover in order: (1) left arm moves cup_left over dark blue, (2) cup_middle over cyan, (3) right arm moves cup_right over green; cups always upside down (grasp from above, lift straight, carry level). Remember: green under cup_right, dark blue under cup_left, cyan under cup_middle. Uncover in order: (4) lift cup_right off green and set it down at its old spot, (5) cup_left off dark blue, (6) cup_middle off cyan. (7) go_home both arms."
+}

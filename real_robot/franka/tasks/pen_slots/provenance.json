@@ -1,0 +1,54 @@
+{
+ "run": "pen_slots_opus_g2_0",
+ "task": "pen_slots",
+ "model": "us.anthropic.claude-opus-5-5",
+ "backend": "claude",
+ "stage1_minutes": 50.0,
+ "own_world": [
+  {
+   "perturb_seed": null,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2333,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2332,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2365,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2328,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "generation": 2,
+ "layouts": {
+  "own": {
+   "successes": 4,
+   "of": 4
+  },
+  "other_worlds": {
+   "successes": 15,
+   "of": 41
+  },
+  "about": "dry runs in the layouts the stage-1 attempts built (see stage1/summary_added_1120.md)"
+ },
+ "attempts_for_this_task": 12
+}

@@ -1,0 +1,402 @@
+[
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "TurnOnElectricKettle",
+  "init": 0,
+  "seed": 1000,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "DeliverStraw",
+  "init": 0,
+  "seed": 1018,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "ArrangeBreadBasket",
+  "init": 0,
+  "seed": 1034,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "OpenStandMixerHead",
+  "init": 0,
+  "seed": 1001,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "GetToastedBread",
+  "init": 0,
+  "seed": 1019,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "BreadSelection",
+  "init": 0,
+  "seed": 1036,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "CloseToasterOvenDoor",
+  "init": 0,
+  "seed": 1002,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "KettleBoiling",
+  "init": 0,
+  "seed": 1020,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "CategorizeCondiments",
+  "init": 0,
+  "seed": 1037,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "OpenCabinet",
+  "init": 0,
+  "seed": 1003,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "LoadDishwasher",
+  "init": 0,
+  "seed": 1021,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "GarnishPancake",
+  "init": 0,
+  "seed": 1039,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "SlideDishwasherRack",
+  "init": 0,
+  "seed": 1004,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "PackIdenticalLunches",
+  "init": 0,
+  "seed": 1022,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "MakeIceLemonade",
+  "init": 0,
+  "seed": 1042,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "PickPlaceToasterToCounter",
+  "init": 0,
+  "seed": 1005,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "SearingMeat",
+  "init": 0,
+  "seed": 1027,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "PanTransfer",
+  "init": 0,
+  "seed": 1043,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "TurnOnMicrowave",
+  "init": 0,
+  "seed": 1006,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "SetUpCuttingStation",
+  "init": 0,
+  "seed": 1028,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "PortionHotDogs",
+  "init": 0,
+  "seed": 1044,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "PickPlaceCounterToStove",
+  "init": 0,
+  "seed": 1009,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "WashLettuce",
+  "init": 0,
+  "seed": 1033,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "WeighIngredients",
+  "init": 0,
+  "seed": 1049,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "PickPlaceDrawerToCounter",
+  "init": 0,
+  "seed": 1015,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "OpenDrawer",
+  "init": 0,
+  "seed": 1007,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "PreSoakPan",
+  "init": 0,
+  "seed": 1023,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "ArrangeTea",
+  "init": 0,
+  "seed": 1035,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "PickPlaceSinkToCounter",
+  "init": 0,
+  "seed": 1008,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "PrepareCoffee",
+  "init": 0,
+  "seed": 1024,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "CuttingToolSelection",
+  "init": 0,
+  "seed": 1038,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "CloseFridge",
+  "init": 0,
+  "seed": 1010,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "RinseSinkBasin",
+  "init": 0,
+  "seed": 1025,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "GatherTableware",
+  "init": 0,
+  "seed": 1040,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "TurnOnSinkFaucet",
+  "init": 0,
+  "seed": 1011,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "ScrubCuttingBoard",
+  "init": 0,
+  "seed": 1026,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "HeatKebabSandwich",
+  "init": 0,
+  "seed": 1041,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "PickPlaceCounterToCabinet",
+  "init": 0,
+  "seed": 1012,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "StackBowlsCabinet",
+  "init": 0,
+  "seed": 1029,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "RecycleBottlesByType",
+  "init": 0,
+  "seed": 1045,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "CoffeeSetupMug",
+  "init": 0,
+  "seed": 1013,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "SteamInMicrowave",
+  "init": 0,
+  "seed": 1030,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "SeparateFreezerRack",
+  "init": 0,
+  "seed": 1046,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "NavigateKitchen",
+  "init": 0,
+  "seed": 1014,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "StirVegetables",
+  "init": 0,
+  "seed": 1031,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "WaffleReheat",
+  "init": 0,
+  "seed": 1047,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "TurnOffStove",
+  "init": 0,
+  "seed": 1016,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_seen",
+  "task": "StoreLeftoversInBowl",
+  "init": 0,
+  "seed": 1032,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "composite_unseen",
+  "task": "WashFruitColander",
+  "init": 0,
+  "seed": 1048,
+  "split": "target"
+ },
+ {
+  "benchmark": "robocasa",
+  "suite": "atomic",
+  "task": "CloseBlenderLid",
+  "init": 0,
+  "seed": 1017,
+  "split": "target"
+ }
+]

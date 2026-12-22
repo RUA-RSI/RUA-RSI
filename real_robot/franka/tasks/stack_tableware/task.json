@@ -1,0 +1,6 @@
+{
+ "task": "stack_tableware",
+ "instruction": "Bowls and cups stand on the table, some single and some already stacked. Organize the table: stack all the bowls into a\nsingle bowl stack and all the cups into a single cup stack. No bowl or cup may fall off the table. The colours of the\nbowls and cups carry no meaning, and the order in which they are stacked does not matter.\n\nSuccess: There is exactly one bowl stack, holding every bowl, and exactly one cup stack, holding every cup, both on the table.\nColours, stacking order and where the two stacks stand do not matter. Gripper open, arm back in the start posture.\n\nScene variation: In every episode the number of bowls and cups, how they are stacked, and the position of every bowl, cup and stack are\nfully randomized. The first side frame shows one such layout.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording stack_tableware"
+}

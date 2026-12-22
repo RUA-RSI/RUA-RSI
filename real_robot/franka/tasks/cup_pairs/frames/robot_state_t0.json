@@ -1,0 +1,45 @@
+{
+ "time": "2026-11-20 16:20:35",
+ "joint_positions_rad": [
+  -0.019419,
+  -0.613451,
+  0.019215,
+  -2.508907,
+  0.026183,
+  1.894037,
+  0.819876
+ ],
+ "flange_pose": {
+  "xyz_m": [
+   0.363675,
+   0.002284,
+   0.487413
+  ],
+  "euler_xyz_extrinsic_rad": [
+   -3.133318,
+   0.01109,
+   -0.831881
+  ],
+  "note": "fr3_link8 in the base frame; SciPy from_euler('xyz', ...)"
+ },
+ "tcp_xyz_m": [
+  0.363405,
+  0.005038,
+  0.287432
+ ],
+ "tcp_offset_m": 0.2,
+ "gripper": {
+  "width_m": 0.0802,
+  "is_grasped": false
+ },
+ "home_q_rad": [
+  0.0,
+  -0.6283,
+  0.0,
+  -2.5133,
+  0.0,
+  1.885,
+  0.7854
+ ],
+ "at_home": true
+}

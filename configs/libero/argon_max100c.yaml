@@ -1,0 +1,16 @@
+# Gemini 4 Argon (Gemini API, OpenAI-compatible endpoint; key in GEMINI_API_KEY) on held-out LIBERO-MAX 100c.
+# Argon answers more slowly than the other models, so its time limits are twice theirs. RUA-RSI-Meta uses the Meta
+# Harness evolved with Claude Opus 5.5, unchanged.
+# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json.
+name: argon_max100c
+defaults: {img_hw: 512, backend: local, auth: api_key, model: gemini-4-argon, endpoint: "https://generativelanguage.googleapis.com/v1beta/openai"}
+limits: {local: 24}
+start_gap_s: {local: 5}
+order: scene
+scenario_sets:
+  max100c:
+    - {file: benchmarks/v1/libero_max100c.json}
+jobs:
+  - {arm: argon_direct, set: max100c, mode: direct, timeout_min: 40}
+  - {arm: argon_rsi, set: max100c, mode: rsi, timeout_min: 80, real_min: 60}
+  - {arm: argon_meta_rsi, set: max100c, mode: meta_rsi, timeout_min: 80, real_min: 60, library: meta/frozen/libero_opus_v9/library}

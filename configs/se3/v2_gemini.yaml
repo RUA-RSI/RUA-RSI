@@ -1,0 +1,11 @@
+# Bimanual SE3 station, stage 1 of RUA-RSI on the station's simulated twin (seed 0: the layout of the station's
+# first frames, seeds 1-4 randomized), Gemini 4 Argon (twice the time limits). The hand-overs chosen from these runs are in real_robot/se3/tasks/.
+name: se3_v2_gemini
+defaults: {img_hw: 360, auth: api_key, backend: local, model: gemini-4-argon, endpoint: "https://generativelanguage.googleapis.com/v1beta/openai"}
+limits: {local: 10}
+start_gap_s: {local: 2}
+scenario_sets:
+  se3:
+    - {file: benchmarks/v1/se3_real10.json}
+jobs:
+  - {arm: gemini_v2, set: se3, mode: rsi, timeout_min: 100, real_min: 60}

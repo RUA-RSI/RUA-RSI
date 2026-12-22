@@ -1,0 +1,6 @@
+{
+ "task": "cube_order",
+ "instruction": "Six marked cells stand in a row on the table, with five cubes of different colours on five of them and one cell empty. Using the single empty cell as the buffer, rearrange the cubes with as few moves as possible so that, seen in the side view from left to right, they read: red, yellow, green, blue, purple.\n\nRules:\n- One move = pick one cube and place it on an empty cell. Cubes may only be put down on an empty cell: not on the table outside the cells, not stacked.\n- One cube per cell, upright, inside the marked rectangle. Which cell stays empty at the end is free.\n\nSuccess: the cubes read red, yellow, green, blue, purple from left to right in the side camera, each inside its own cell, in the minimum number of moves. Gripper open, arm back in its start posture.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording cube_order"
+}

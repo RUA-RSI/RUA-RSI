@@ -1,0 +1,54 @@
+{
+ "run": "toast_plates_opus_g2_0",
+ "task": "toast_plates",
+ "model": "us.anthropic.claude-opus-5-5",
+ "backend": "claude",
+ "stage1_minutes": 50.0,
+ "own_world": [
+  {
+   "perturb_seed": null,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2285,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2270,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2286,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": false,
+   "success_any_step": false,
+   "steps_used": 1024,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "generation": 2,
+ "layouts": {
+  "own": {
+   "successes": 3,
+   "of": 4
+  },
+  "other_worlds": {
+   "successes": 5,
+   "of": 32
+  },
+  "about": "dry runs in the layouts the stage-1 attempts built (see stage1/summary_added_1120.md)"
+ },
+ "attempts_for_this_task": 12
+}

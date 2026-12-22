@@ -1,0 +1,84 @@
+{
+ "_about": "The Franka station (FR3 + Franka Hand with UMI fingertips, one fixed side camera, one wrist camera). Values marked ESTIMATE were not measured; replace them with the station's own numbers (see handover README).",
+ "home_q": [
+  0.0,
+  -0.6283,
+  0.0,
+  -2.5133,
+  0.0,
+  1.885,
+  0.7854
+ ],
+ "hand_yaw_offset_rad": -0.7853981634,
+ "tcp_offset_m": 0.155,
+ "tcp_offset_source": "ESTIMATE for the UMI fingertips (the nominal Franka Hand tool point is 0.1034 m along flange z). Measure it: the distance along flange z from the flange to the point between the fingertip pads.",
+ "gripper_max_opening_m": 0.08,
+ "grasp_force_n": 40.0,
+ "floor_z_m": 0.008,
+ "workspace": {
+  "x": [
+   0.15,
+   0.85
+  ],
+  "y": [
+   -0.65,
+   0.65
+  ],
+  "z": [
+   0.0,
+   0.75
+  ]
+ },
+ "image_width": 960,
+ "cameras": {
+  "side": {
+   "serial": "346122072157",
+   "native": {
+    "width": 1920,
+    "height": 1080,
+    "fx": 1367.08203125,
+    "fy": 1366.2567138671875,
+    "cx": 972.2587890625,
+    "cy": 576.70849609375
+   },
+   "pose": null,
+   "pose_source": "unknown: no extrinsics were provided. Set pose to the camera's pose in the robot base frame (pos, and rot = base-from-camera in MuJoCo's convention: the camera looks along -z, +y is image up) if the station has it; otherwise the agent estimates and calibrates it."
+  },
+  "wrist": {
+   "serial": "346522072129",
+   "native": {
+    "width": 1920,
+    "height": 1080,
+    "fx": 1359.8070068359375,
+    "fy": 1358.6453857421875,
+    "cx": 969.7987670898438,
+    "cy": 546.7339477539062
+   },
+   "mount_in_hand": {
+    "pos": [
+     0.075,
+     0.0,
+     0.035
+    ],
+    "rot": [
+     [
+      0.0,
+      0.9063,
+      0.4226
+     ],
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.4226,
+      -0.9063
+     ]
+    ]
+   },
+   "mount_source": "ESTIMATE: the camera's pose in the HAND frame (origin at the flange; z along the fingers, y the direction the fingers close along, x = y cross z), MuJoCo camera convention: 7.5 cm to the side of the hand, 3.5 cm below the flange, looking along the fingers and tilted 25 deg toward them; image right = hand +y. Replace with the station's hand-eye calibration if it has one."
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "task": "plug_charger",
+ "max_steps": 3600,
+ "instruction": "Plug the white charger into a socket of the power strip, with its prongs fully inserted, and let go of it. Then bring both arms back to their start pose.",
+ "source": "robodojo task-20 recording, first frames only"
+}

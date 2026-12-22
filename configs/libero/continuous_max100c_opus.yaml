@@ -1,0 +1,25 @@
+# RUA-RSI-Continuous on held-out LIBERO-MAX 100c: four sequences of 25 scenes (benchmarks/cont/max100c_c*.json), each
+# run once from an empty general layer and once from the Meta Harness. Claude Opus 5.5, 40 min stage 1 + 30 min live.
+# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json.
+name: continuous_max100c_opus
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 8}
+start_gap_s: {claude: 4}
+scenario_sets:
+  max100c_c0:
+    - {file: benchmarks/cont/max100c_c0.json}
+  max100c_c1:
+    - {file: benchmarks/cont/max100c_c1.json}
+  max100c_c2:
+    - {file: benchmarks/cont/max100c_c2.json}
+  max100c_c3:
+    - {file: benchmarks/cont/max100c_c3.json}
+chains:
+  - {name: opus_rsi_cont3_max100c_c0, arm: opus_rsi_cont3, set: max100c_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_max100c_c1, arm: opus_rsi_cont3, set: max100c_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_max100c_c2, arm: opus_rsi_cont3, set: max100c_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_max100c_c3, arm: opus_rsi_cont3, set: max100c_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_meta_rsi_cont3_max100c_c0, arm: opus_meta_rsi_cont3, set: max100c_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_max100c_c1, arm: opus_meta_rsi_cont3, set: max100c_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_max100c_c2, arm: opus_meta_rsi_cont3, set: max100c_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_max100c_c3, arm: opus_meta_rsi_cont3, set: max100c_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}

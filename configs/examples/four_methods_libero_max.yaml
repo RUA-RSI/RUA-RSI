@@ -1,0 +1,17 @@
+# The four methods on the first 4 held-out LIBERO-MAX scenes, with the budgets of the paper: Direct 20 min, Online 40 min
+# live, RUA-RSI and RUA-RSI-Meta 40 min in the agent's world + 30 min live. GPT-6 Astra through the Codex CLI
+# (codex login); for Claude Code set backend: claude.
+# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json (the case file the scenes index into).
+name: four_methods_libero_max
+defaults: {img_hw: 512, backend: codex, auth: subscription}
+limits: {codex: 4}
+start_gap_s: {codex: 5}
+order: scene
+scenario_sets:
+  max4:
+    - {file: benchmarks/v1/libero_max100c.json, first: 4}
+jobs:
+  - {arm: direct, set: max4, mode: direct, timeout_min: 20}
+  - {arm: online, set: max4, mode: online, timeout_min: 40}
+  - {arm: rua_rsi, set: max4, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: rua_rsi_meta, set: max4, mode: meta_rsi, timeout_min: 40, real_min: 30}

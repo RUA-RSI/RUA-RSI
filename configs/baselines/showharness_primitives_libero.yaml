@@ -1,0 +1,17 @@
+# Show-Harness action units on LIBERO's world frame (their LIBERO contract, configs/robot_libero.yaml and
+# scripts/trajectory/real2sim/atomic_tokenizer.py): with the agentview rotated 180 deg, +x (MV_FWD) moves toward the
+# camera (down on screen), +y (MV_RIGHT) moves right, +z up. The same vectors as their Franka primitives.
+step_m: 0.02
+yaw_step_rad: 0.15
+osc_translation_output_max_m: 0.05
+osc_rotation_output_max_rad: 0.5
+
+atomic_primitives:
+  MV_FWD: [1.0, 0.0, 0.0]
+  MV_BACK: [-1.0, 0.0, 0.0]
+  MV_LEFT: [0.0, -1.0, 0.0]
+  MV_RIGHT: [0.0, 1.0, 0.0]
+  MV_UP: [0.0, 0.0, 1.0]
+  MV_DOWN: [0.0, 0.0, -1.0]
+  ROTATE_CW: 1.0
+  ROTATE_CCW: -1.0

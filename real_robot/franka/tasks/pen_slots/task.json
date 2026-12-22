@@ -1,0 +1,6 @@
+{
+ "task": "pen_slots",
+ "instruction": "Some pens lie loose on the table, and the pen holder has the same number of empty slots. Pick up each loose pen, put it\non an empty slot, then close the gripper and push the pen down into the slot with the closed fingers. Pen colours carry\nno meaning: any pen may go into any empty slot.\n\nSuccess: No loose pen is left on the table, and every slot of the holder holds a pen pushed into it. The pens that were already\nin the holder stay in their slots and the holder is not moved. Gripper open, arm back in the start posture.\n\nScene variation: The pen holder's position is fixed across episodes. The number of loose pens, their positions and orientations, and\nwhich slots are empty are randomized in every episode (there are always as many loose pens as empty slots).\nThe first side frame shows one such layout: three loose pens on the table, and a holder with six slots, three of them empty.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording pen_slots"
+}

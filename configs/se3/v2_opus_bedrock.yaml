@@ -1,0 +1,11 @@
+# Bimanual SE3 station, stage 1 of RUA-RSI on the station's simulated twin (seed 0: the layout of the station's
+# first frames, seeds 1-4 randomized), Claude Opus 5.5 on Amazon Bedrock. The hand-overs chosen from these runs are in real_robot/se3/tasks/.
+name: se3_v2_opus
+defaults: {img_hw: 360, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 10}
+start_gap_s: {claude: 5}
+scenario_sets:
+  se3:
+    - {file: benchmarks/v1/se3_real10.json}
+jobs:
+  - {arm: opus_v2, set: se3, mode: rsi, timeout_min: 45, real_min: 35}

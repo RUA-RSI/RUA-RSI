@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_pro",
+ "suite": "libero_goal_swap",
+ "task": 1,
+ "init": 0,
+ "instruction": "put the bowl on the stove"
+}

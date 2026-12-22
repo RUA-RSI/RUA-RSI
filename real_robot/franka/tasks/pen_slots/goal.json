@@ -1,0 +1,11 @@
+{"objects": [
+ {"name": "pen_holder", "pixel_side": [508, 180], "xyz_estimate": [0.4925, 0.017, 0.015], "size_m": [0.215, 0.138, 0.03],
+  "evidence": "black tray u 440-576 v 78-282, black eraser block at the robot-side end (image top), 6 slot rows along base y at v~147,167,187,208,229,252 (slot centre x 0.461..0.578, y 0.017). Position fixed across episodes."},
+ {"name": "held_pen_slot0", "pixel_side": [505, 147], "xyz_estimate": [0.461, 0.017, 0.022], "size_m": [0.014, 0.125, 0.014], "evidence": "white barrel, brown cap/label, in slot 0"},
+ {"name": "held_pen_slot2", "pixel_side": [495, 188], "xyz_estimate": [0.508, 0.017, 0.022], "size_m": [0.014, 0.125, 0.014], "evidence": "white barrel, green cap/label, in slot 2"},
+ {"name": "held_pen_slot5", "pixel_side": [500, 252], "xyz_estimate": [0.578, 0.017, 0.022], "size_m": [0.014, 0.125, 0.014], "evidence": "white barrel, blue/purple cap/label, in slot 5"},
+ {"name": "loose_pen_A", "pixel_side": [268, 162], "xyz_estimate": [0.465, -0.232, 0.007], "size_m": [0.014, 0.122, 0.014], "evidence": "green cap at left (u 210), white barrel, lies roughly along y"},
+ {"name": "loose_pen_B", "pixel_side": [336, 313], "xyz_estimate": [0.632, -0.152, 0.007], "size_m": [0.014, 0.117, 0.014], "evidence": "black cap upper-left (u 292 v 277), white end lower-right, diagonal"},
+ {"name": "loose_pen_C", "pixel_side": [708, 205], "xyz_estimate": [0.524, 0.223, 0.007], "size_m": [0.014, 0.12, 0.014], "evidence": "green cap upper-right (u 737 v 162), white end at u 678 v 248, diagonal"}
+],
+ "plan_summary": "Camera check; locate holder/slots, loose pens and empty slots (re-detected live: layout randomised); for each loose pen: wrist close-up, grasp across its axis, carry to an empty slot, rotate so the pen lies along base y, release just above the slot, close gripper, push down at slot centre; finally go home with gripper open. t0 layout: 3 loose pens, empty slots 1,3,4. Yellow tape strips are not objects."}

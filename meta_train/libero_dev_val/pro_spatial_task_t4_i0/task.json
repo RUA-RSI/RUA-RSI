@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_pro",
+ "suite": "libero_spatial_task",
+ "task": 4,
+ "init": 0,
+ "instruction": "pick the akita black bowl on the top of the wooden cabinet and place it on the plate"
+}

@@ -1,0 +1,11 @@
+# Bimanual SE3 station, stage 1 of RUA-RSI on the station's simulated twin (seed 0: the layout of the station's
+# first frames, seeds 1-4 randomized), GPT-6 Astra on Amazon Bedrock. The hand-overs chosen from these runs are in real_robot/se3/tasks/.
+name: se3_v2_astra
+defaults: {img_hw: 360, backend: codex, auth: bedrock, model: openai.gpt-6-astra}
+limits: {codex: 10}
+start_gap_s: {codex: 5}
+scenario_sets:
+  se3:
+    - {file: benchmarks/v1/se3_real10.json}
+jobs:
+  - {arm: astra_v2, set: se3, mode: rsi, timeout_min: 45, real_min: 35}

@@ -1,0 +1,33 @@
+{
+ "width": 960,
+ "height": 540,
+ "fx": 683.541015625,
+ "fy": 683.1283569335938,
+ "cx": 485.87939453125,
+ "cy": 288.104248046875,
+ "fovy_deg": 43.13187852861793,
+ "pos": [
+  0.82787,
+  -0.00786,
+  0.64012
+ ],
+ "rot": [
+  [
+   0.018428,
+   -0.945408,
+   0.325369
+  ],
+  [
+   0.999826,
+   0.018407,
+   -0.003143
+  ],
+  [
+   -0.003017,
+   0.32537,
+   0.945582
+  ]
+ ],
+ "convention": "upright image, u=column right, v=row down; rot is base-from-camera (MuJoCo: the camera looks along -z, +y up); no depth",
+ "source": "intrinsics: factory calibration; pose: Eye-to-hand ChArUco calibration 2026-11-13: board held by the gripper, 20 poses, bundle adjustment, rms 2.2 px. About 1 cm at the table in the worst direction (mostly along base x)."
+}

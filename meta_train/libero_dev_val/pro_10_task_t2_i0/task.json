@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_pro",
+ "suite": "libero_10_task",
+ "task": 2,
+ "init": 0,
+ "instruction": "turn on the stove and put the pan on it"
+}

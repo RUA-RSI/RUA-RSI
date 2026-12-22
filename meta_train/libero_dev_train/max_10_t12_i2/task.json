@@ -1,0 +1,8 @@
+{
+ "benchmark": "libero_max",
+ "suite": "libero_10",
+ "task": 12,
+ "init": 2,
+ "instruction": "put both moka pots on the stove",
+ "cases": "benchmarks/v1/libero_max100.json"
+}

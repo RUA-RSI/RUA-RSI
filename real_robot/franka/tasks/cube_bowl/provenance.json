@@ -1,0 +1,45 @@
+{
+ "run": "cube_bowl_opus_g2_0",
+ "task": "cube_bowl",
+ "model": "us.anthropic.claude-opus-5-5",
+ "backend": "claude",
+ "stage1_minutes": 50.0,
+ "own_world": [
+  {
+   "perturb_seed": null,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2645,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2628,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2637,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": true,
+   "success_any_step": true,
+   "steps_used": 2654,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "cross_worlds": {
+  "successes": 8,
+  "of": 17
+ }
+}

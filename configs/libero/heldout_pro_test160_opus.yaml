@@ -1,0 +1,16 @@
+# Held-out LIBERO-PRO, round 1 (160 scenes), Claude Opus 5.5, the four methods of the paper.
+# Direct writes its program in 20 min, Online acts live for 40 min, RUA-RSI and RUA-RSI-Meta have 40 min for stage 1
+# and 30 for the live stage.
+name: heldout_pro_test160_opus
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 16}
+start_gap_s: {claude: 4}
+order: scene
+scenario_sets:
+  pro_test160:
+    - {file: benchmarks/v1/libero_pro_test160.json}
+jobs:
+  - {arm: opus_direct, set: pro_test160, mode: direct, timeout_min: 20}
+  - {arm: opus_online, set: pro_test160, mode: online, timeout_min: 40}
+  - {arm: opus_rsi, set: pro_test160, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: opus_meta_rsi, set: pro_test160, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/libero_opus_v9/library}

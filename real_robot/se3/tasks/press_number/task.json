@@ -1,0 +1,6 @@
+{
+ "task": "press_number",
+ "max_steps": 2400,
+ "source": "real recording robodojo-task-17-press-number, first frames",
+ "instruction": "Two of the three buttons have a number card behind them. Press each of those two buttons as many times as its card shows, the left one first, and press the third button (the confirm button, the one without a card) once after each of the two; then bring both arms back to their start pose."
+}

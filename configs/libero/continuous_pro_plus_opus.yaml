@@ -1,0 +1,52 @@
+# RUA-RSI-Continuous on held-out LIBERO-PRO test 160 (four sequences of 40) and LIBERO-Plus test 280 (seven sequences of
+# 40), each run once from an empty general layer and once from the Meta Harness. Claude Opus 5.5, 40 + 30 min.
+name: continuous_pro_plus_opus
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 22}
+start_gap_s: {claude: 4}
+scenario_sets:
+  protest160_c0:
+    - {file: benchmarks/cont/protest160_c0.json}
+  protest160_c1:
+    - {file: benchmarks/cont/protest160_c1.json}
+  protest160_c2:
+    - {file: benchmarks/cont/protest160_c2.json}
+  protest160_c3:
+    - {file: benchmarks/cont/protest160_c3.json}
+  plustest280_c0:
+    - {file: benchmarks/cont/plustest280_c0.json}
+  plustest280_c1:
+    - {file: benchmarks/cont/plustest280_c1.json}
+  plustest280_c2:
+    - {file: benchmarks/cont/plustest280_c2.json}
+  plustest280_c3:
+    - {file: benchmarks/cont/plustest280_c3.json}
+  plustest280_c4:
+    - {file: benchmarks/cont/plustest280_c4.json}
+  plustest280_c5:
+    - {file: benchmarks/cont/plustest280_c5.json}
+  plustest280_c6:
+    - {file: benchmarks/cont/plustest280_c6.json}
+chains:
+  - {name: opus_rsi_cont3_protest160_c0, arm: opus_rsi_cont3, set: protest160_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_protest160_c1, arm: opus_rsi_cont3, set: protest160_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_protest160_c2, arm: opus_rsi_cont3, set: protest160_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_protest160_c3, arm: opus_rsi_cont3, set: protest160_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c0, arm: opus_rsi_cont3, set: plustest280_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c1, arm: opus_rsi_cont3, set: plustest280_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c2, arm: opus_rsi_cont3, set: plustest280_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c3, arm: opus_rsi_cont3, set: plustest280_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c4, arm: opus_rsi_cont3, set: plustest280_c4, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c5, arm: opus_rsi_cont3, set: plustest280_c5, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_rsi_cont3_plustest280_c6, arm: opus_rsi_cont3, set: plustest280_c6, mode: rsi_cont3, timeout_min: 40, real_min: 30}
+  - {name: opus_meta_rsi_cont3_protest160_c0, arm: opus_meta_rsi_cont3, set: protest160_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_protest160_c1, arm: opus_meta_rsi_cont3, set: protest160_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_protest160_c2, arm: opus_meta_rsi_cont3, set: protest160_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_protest160_c3, arm: opus_meta_rsi_cont3, set: protest160_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c0, arm: opus_meta_rsi_cont3, set: plustest280_c0, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c1, arm: opus_meta_rsi_cont3, set: plustest280_c1, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c2, arm: opus_meta_rsi_cont3, set: plustest280_c2, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c3, arm: opus_meta_rsi_cont3, set: plustest280_c3, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c4, arm: opus_meta_rsi_cont3, set: plustest280_c4, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c5, arm: opus_meta_rsi_cont3, set: plustest280_c5, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}
+  - {name: opus_meta_rsi_cont3_plustest280_c6, arm: opus_meta_rsi_cont3, set: plustest280_c6, mode: rsi_cont3, timeout_min: 40, real_min: 30, start: meta/frozen/libero_opus_v9}

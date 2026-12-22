@@ -1,0 +1,110 @@
+# Show-Harness zero-shot (arXiv 2609.10522) on RUA-RSI's LIBERO scenes: rua_rsi/baselines/showharness.py.
+#
+# Everything model-facing is Show-Harness's default zero-shot setup, copied from their configs/robot_franka.yaml
+# (github.com/showlab/Show-Harness @29afff2): the same plugins, step sizes, chunking, history length and
+# token budgets. Changed for simulation only:
+#   * smooth: false  -- a min-jerk setpoint ramp for the physical arm (the sim servos to each setpoint directly)
+#   * dagger: false  -- a human keyboard override during the rollout
+#   * settle / gripper waits are wall-clock sleeps for hardware sensors; the sim reports synchronously
+#   * z_floor_m: set per scene from the table height (their rigs calibrate it per table)
+#   * empty_width_m: calibrated on LIBERO's Panda gripper (probe: an empty close reads 2.3 mm)
+#   * the views are oriented so the prompt's directions hold on screen (see rua_rsi/baselines/showharness.py)
+# The task sentence is set per scene (the instruction RUA-RSI's agents get).
+hardware: franka
+task: "set per scene"
+
+# ----- Rollout --------------------------------------------------------------
+max_steps: 200            # decisions per episode, as in their robot_franka.yaml
+
+# ----- Plugins (their default zero-shot set) ------------------------------------
+plugins:
+  subgoal: true
+  proprioception: true
+  recovery: true
+  variable_step: true
+  action_chunk: true
+  mem_text: true
+  smooth: false
+  dagger: false
+  coords: false
+  mcq: false
+  deepplan: false
+  rotation: false
+  video_ref: false
+  affordance: false
+
+# ----- Plugin settings (theirs) -------------------------------------------------
+gripper_color: ""
+high_above_table_m: 0.08
+coarse_step_m: 0.04
+fine_step_m: 0.02
+up_step_m: 0.04
+rotate_step_deg: 40
+action_chunk_step_num: 3
+mem_text_len: 5
+affordance_verify_rounds: 2
+hd_res: 512
+affordance_wrist_track: false
+action_ablation_mode: "off"
+video_ref_frames: 8
+planner_max_tokens: 6144
+camera_resolution: 256
+
+# ----- Grasp checks and the floor (site calibration) -----------------------------
+empty_width_m: 0.005       # LIBERO Panda: an empty close reads 2.3 mm (probe); a held object reads far more
+open_width_m: 0.07
+enable_z_floor: true
+z_floor_m: null           # replaced per scene: table height (lowest object bottom + 8 mm)
+
+robot:
+  settle_steps: 4
+  settle_dt_s: 0.0
+  gripper_settle_s: 0.0
+  gripper_min_settle_s: 0.0
+  start_impedance: false
+
+# sim servo per setpoint (RUA-RSI's move_to: at most this many 20 Hz steps, then the next unit)
+sim_move_steps: 30
+sim_move_tol_m: 0.004
+sim_gripper_steps: 15
+
+v0:
+  max_subgoal_steps: 40
+  max_replans: 1
+  video_fps: 2.0
+
+# ----- Models ---------------------------------------------------------------
+vlm:
+  base_url: https://bedrock
+  timeout_s: 180
+  temperature: 0.0
+
+vlm_backends:
+  # their default backend family (Gemini, medium thinking); the model is the Gemini RUA-RSI's runs use
+  gemini:
+    provider: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    model: gemini-4-argon
+    model_env: GEMINI_MODEL     # the exact id RUA-RSI's Gemini runs used
+    api_key_env: GEMINI_API_KEY
+    max_tokens: 2048
+    reasoning_cot: true
+    reasoning_effort: medium
+    max_retries: 10
+  # their chatgpt profile, on Bedrock
+  astra_bedrock:
+    provider: bedrock
+    api_dialect: openai
+    model: us.openai.gpt-6-astra   # its cross-region inference profile (the bare id has no on-demand Converse)
+    max_tokens: 2048
+    reasoning_cot: true
+    reasoning_effort: medium
+    max_retries: 10
+  # Opus 5.5 on Bedrock (their Fig. 7 compares Opus 5); chain-of-thought in the reply, as for the others
+  opus_bedrock:
+    provider: bedrock
+    api_dialect: gemini
+    model: us.anthropic.claude-opus-5-5
+    max_tokens: 2048
+    reasoning_cot: true
+    max_retries: 10

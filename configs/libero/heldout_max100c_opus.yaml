@@ -1,0 +1,17 @@
+# Held-out LIBERO-MAX, second half of round 1 (100 scenes), Claude Opus 5.5, the four methods of the paper.
+# Direct writes its program in 20 min, Online acts live for 40 min, RUA-RSI and RUA-RSI-Meta have 40 min for stage 1
+# and 30 for the live stage.
+# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json (the case file the scenes index into).
+name: heldout_max100c_opus
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 16}
+start_gap_s: {claude: 4}
+order: scene
+scenario_sets:
+  max100c:
+    - {file: benchmarks/v1/libero_max100c.json}
+jobs:
+  - {arm: opus_direct, set: max100c, mode: direct, timeout_min: 20}
+  - {arm: opus_online, set: max100c, mode: online, timeout_min: 40}
+  - {arm: opus_rsi, set: max100c, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: opus_meta_rsi, set: max100c, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/libero_opus_v9/library}

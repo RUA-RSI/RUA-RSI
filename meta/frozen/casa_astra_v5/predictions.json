@@ -1,0 +1,5 @@
+[
+  {"change": "Guarded carrying and placement", "fixes": ["rc_composite_unseen_CategorizeCondiments_s2009_s0"]},
+  {"change": "Bounded pose-following hinge arc", "fixes": []},
+  {"change": "Finish a reachable exit", "fixes": ["rc_atomic_PickPlaceCounterToStove_s2001_s0"]}
+]

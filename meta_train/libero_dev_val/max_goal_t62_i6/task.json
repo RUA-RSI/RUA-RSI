@@ -1,0 +1,8 @@
+{
+ "benchmark": "libero_max",
+ "suite": "libero_goal",
+ "task": 62,
+ "init": 6,
+ "instruction": "put the bowl on the plate",
+ "cases": "benchmarks/v1/libero_max100.json"
+}

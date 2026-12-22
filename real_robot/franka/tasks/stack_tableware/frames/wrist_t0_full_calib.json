@@ -1,0 +1,33 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "fx": 1359.8070068359375,
+ "fy": 1358.6453857421875,
+ "cx": 969.7987670898438,
+ "cy": 546.7339477539062,
+ "fovy_deg": 43.351159355411625,
+ "pos": [
+  0.421858,
+  -0.008646,
+  0.452284
+ ],
+ "rot": [
+  [
+   -0.027134,
+   0.911046,
+   0.411411
+  ],
+  [
+   -0.999263,
+   -0.035892,
+   0.013574
+  ],
+  [
+   0.027133,
+   -0.410739,
+   0.911349
+  ]
+ ],
+ "convention": "upright image, u=column right, v=row down; rot is base-from-camera (MuJoCo: the camera looks along -z, +y up); no depth",
+ "source": "intrinsics: factory calibration; pose: at capture = flange pose x measured hand-eye mount"
+}

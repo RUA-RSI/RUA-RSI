@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rua_rsi"
+version = "0.0.1"
+description = "RUA-RSI: robot-use agents that build worlds to recursively improve themselves"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pillow>=10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+# LIBERO itself is installed from source by scripts/setup_env.sh
+libero = ["mujoco==3.3.0", "robosuite==1.4.0", "bddl==1.0.1", "gym==0.25.2", "imageio[ffmpeg]", "torch"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rua-rsi = "rua_rsi.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rua_rsi*"]
+namespaces = false   # only folders with an __init__.py: the search must not follow real_robot/*/code, links to this folder
+
+[tool.setuptools.package-data]
+rua_rsi = ["harness/prompts/*.md", "world/templates/*.xml"]

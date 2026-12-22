@@ -1,0 +1,7 @@
+# RUA-RSI SE3 station runner (tested: Python 3.12 / mujoco 3.3.0 / numpy 2.2.6 and Python 3.14 / mujoco 3.17.0 / numpy 2.5.4)
+numpy>=1.26
+scipy>=1.11
+mujoco>=3.2
+pillow>=10
+imageio>=2.30
+imageio-ffmpeg>=0.4.9

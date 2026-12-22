@@ -1,0 +1,8 @@
+{
+ "benchmark": "libero_max",
+ "suite": "libero_spatial",
+ "task": 37,
+ "init": 3,
+ "instruction": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+ "cases": "benchmarks/v1/libero_max100.json"
+}

@@ -1,0 +1,9 @@
+# Smoke test: one RoboCasa365 held-out scene, Direct.
+name: smoke_main_casa
+defaults: {img_hw: 512, auth: bedrock}
+limits: {claude: 2}
+scenario_sets:
+  rc1:
+    - {file: benchmarks/robocasa/heldout50.json, first: 1}
+jobs:
+  - {arm: opus_direct, set: rc1, backend: claude, model: us.anthropic.claude-opus-5-5, mode: direct, timeout_min: 20}

@@ -1,0 +1,11 @@
+# RoboCasa365, the same 50 held-out scenes: RUA-RSI-Meta for Claude Opus 5.5, from the Meta Harness evolved on the
+# RoboCasa development scenes (meta/frozen/casa_opus_v3, from meta_train/casa_dev_train and casa_dev_val).
+name: robocasa_meta_opus
+defaults: {img_hw: 512, auth: bedrock}
+limits: {claude: 6, codex: 6}
+start_gap_s: {claude: 3, codex: 4}
+scenario_sets:
+  heldout50:
+    - {file: benchmarks/robocasa/heldout50.json}
+jobs:
+  - {arm: opus_metarsi_v3, set: heldout50, backend: claude, model: us.anthropic.claude-opus-5-5, mode: rsi, timeout_min: 40, real_min: 30, practice_gate: 2, library: meta/frozen/casa_opus_v3/library}

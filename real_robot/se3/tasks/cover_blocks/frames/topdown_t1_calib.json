@@ -1,0 +1,33 @@
+{
+ "width": 640,
+ "height": 360,
+ "fovy_deg": 58.0,
+ "fx": 324.72859594885625,
+ "fy": 324.72859594885625,
+ "cx": 319.5,
+ "cy": 179.5,
+ "pos": [
+  -0.1539478887924265,
+  -0.29790857789030667,
+  1.002481704550969
+ ],
+ "rot": [
+  [
+   -0.03571424271782121,
+   0.7524802542133274,
+   -0.6576457708266195
+  ],
+  [
+   -0.9993614659895463,
+   -0.027598519929939988,
+   0.022693214688565222
+  ],
+  [
+   -0.0010738539552300197,
+   0.6580363126125507,
+   0.7529854302182479
+  ]
+ ],
+ "convention": "upright image, u=column right, v=row down; rot is world-from-camera (MuJoCo: camera looks along -z, +y up); depth = metres along the optical axis",
+ "source": "fitted to the robot's own pose at t0 (4 points); expect 2-5 cm error in table positions far from the arms"
+}

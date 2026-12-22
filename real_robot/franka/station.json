@@ -1,0 +1,114 @@
+{
+ "_about": "The Franka station (FR3 + Franka Hand with UMI fingertips, one fixed side camera, one wrist camera). Measured on the station on 2026-11-13 (CALIBRATION.md sent with the added tasks): fingertip offset, side camera pose and wrist hand-eye mount. If the side camera is moved, set cameras.side.pose to null or recalibrate it.",
+ "home_q": [
+  0.0,
+  -0.6283,
+  0.0,
+  -2.5133,
+  0.0,
+  1.885,
+  0.7854
+ ],
+ "hand_yaw_offset_rad": -0.7853981634,
+ "tcp_offset_m": 0.2,
+ "tcp_offset_source": "Touch test 2026-11-13: the TCP commanded down to the table (z = 0) until the fingertips just touched it. About 2 mm.",
+ "gripper_max_opening_m": 0.08,
+ "grasp_force_n": 40.0,
+ "floor_z_m": 0.008,
+ "workspace": {
+  "x": [
+   0.15,
+   0.85
+  ],
+  "y": [
+   -0.65,
+   0.65
+  ],
+  "z": [
+   0.0,
+   0.75
+  ]
+ },
+ "image_width": 960,
+ "cameras": {
+  "side": {
+   "serial": "346122072157",
+   "native": {
+    "width": 1920,
+    "height": 1080,
+    "fx": 1367.08203125,
+    "fy": 1366.2567138671875,
+    "cx": 972.2587890625,
+    "cy": 576.70849609375
+   },
+   "pose": {
+    "pos": [
+     0.82787,
+     -0.00786,
+     0.64012
+    ],
+    "rot": [
+     [
+      0.018428,
+      -0.945408,
+      0.325369
+     ],
+     [
+      0.999826,
+      0.018407,
+      -0.003143
+     ],
+     [
+      -0.003017,
+      0.32537,
+      0.945582
+     ]
+    ]
+   },
+   "pose_source": "Eye-to-hand ChArUco calibration 2026-11-13: board held by the gripper, 20 poses, bundle adjustment, rms 2.2 px. About 1 cm at the table in the worst direction (mostly along base x)."
+  },
+  "wrist": {
+   "serial": "346522072129",
+   "native": {
+    "width": 1920,
+    "height": 1080,
+    "fx": 1359.8070068359375,
+    "fy": 1358.6453857421875,
+    "cx": 969.7987670898438,
+    "cy": 546.7339477539062
+   },
+   "mount_in_hand": {
+    "pos": [
+     0.05833,
+     0.00436,
+     0.03479
+    ],
+    "rot": [
+     [
+      0.011034,
+      0.912215,
+      0.409564
+     ],
+     [
+      0.999897,
+      -0.013823,
+      0.003851
+     ],
+     [
+      0.009174,
+      0.409479,
+      -0.912273
+     ]
+    ]
+   },
+   "mount_source": "Hand-eye ChArUco calibration 2026-11-13: board on the table, 17 wrist views, bundle adjustment, rms 4.6 px. About 2-4 mm."
+  }
+ },
+ "side_pose_error": {
+  "sigma_m": 0.006,
+  "clip_m": 0.015,
+  "sigma_deg": 0.4,
+  "clip_deg": 1.0,
+  "_about": "how far the world's side camera is moved from the measured pose in perturbed dry runs (--perturb-seed)"
+ }
+}

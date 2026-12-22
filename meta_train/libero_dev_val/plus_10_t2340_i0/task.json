@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_plus",
+ "suite": "libero_10",
+ "task": 2340,
+ "init": 0,
+ "instruction": "put the yellow and white mug in the microwave and close it"
+}

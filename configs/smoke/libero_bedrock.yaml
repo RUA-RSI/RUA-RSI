@@ -1,0 +1,17 @@
+# Smoke test: one LIBERO-MAX held-out scene, the four methods, and a two-scene RUA-RSI-Continuous chain.
+name: smoke_main_libero
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 6}
+start_gap_s: {claude: 4}
+scenario_sets:
+  max1:
+    - {file: benchmarks/v1/libero_max100c.json, first: 1}
+  cont2:
+    - {file: benchmarks/cont/max100c_c0.json, first: 2}
+jobs:
+  - {arm: opus_direct, set: max1, mode: direct, timeout_min: 20}
+  - {arm: opus_online, set: max1, mode: online, timeout_min: 40}
+  - {arm: opus_rsi, set: max1, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: opus_meta_rsi, set: max1, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/libero_opus_v9/library}
+chains:
+  - {name: opus_rsi_cont3_smoke, arm: opus_rsi_cont3, set: cont2, mode: rsi_cont3, timeout_min: 40, real_min: 30}

@@ -1,0 +1,1 @@
+{"benchmark": "robocasa", "suite": "atomic", "task": "PickPlaceCounterToCabinet", "init": 0, "seed": 2000, "split": "target"}

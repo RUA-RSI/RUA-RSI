@@ -1,0 +1,13 @@
+{"objects": [
+ {"name": "red_cube_1", "pixel_side": [510, 211], "xyz_estimate": [0.42, 0.025, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, saturated deep red (RGB~135,27,25, G/R<0.27); wrist frame (530,110)"},
+ {"name": "red_cube_2", "pixel_side": [526, 277], "xyz_estimate": [0.493, 0.040, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, deep red; wrist frame (560,285) between the fingers"},
+ {"name": "dark_green_cube_1", "pixel_side": [580, 224], "xyz_estimate": [0.434, 0.097, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, very dark green (RGB~14,59,44: G>B), much darker than the bright-green finger pads; wrist (420,250) partly behind the left finger"},
+ {"name": "dark_green_cube_2", "pixel_side": [438, 281], "xyz_estimate": [0.497, -0.048, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, dark green; wrist (730,105)"},
+ {"name": "yellow_cube_1", "pixel_side": [502, 349], "xyz_estimate": [0.567, 0.016, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, lemon yellow (G/R>0.8), paler than the amber bowl; wrist top edge (370,15)"},
+ {"name": "yellow_cube_2", "pixel_side": [604, 334], "xyz_estimate": [0.552, 0.115, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "small cube, lemon yellow"},
+ {"name": "orange_red_bowl", "pixel_side": [203, 196], "xyz_estimate": [0.43, -0.27, 0.0], "size_m": [0.15, 0.15, 0.07], "evidence": "large round bowl on the left, orange-red (RGB~127,55,37, G/R 0.27-0.58): target of the red cubes"},
+ {"name": "teal_bowl", "pixel_side": [773, 135], "xyz_estimate": [0.355, 0.30, 0.0], "size_m": [0.15, 0.15, 0.07], "evidence": "large round bowl top right, blue-green (B>=G, RGB~12,75,82): target of the dark-green cubes"},
+ {"name": "orange_yellow_bowl", "pixel_side": [773, 341], "xyz_estimate": [0.578, 0.262, 0.0], "size_m": [0.15, 0.15, 0.07], "evidence": "large round bowl bottom right, amber/orange-yellow (G/R 0.58-0.79): target of the yellow cubes"},
+ {"name": "distractor_black_object", "pixel_side": [528, 525], "xyz_estimate": [0.73, 0.04, 0.01], "size_m": [0.04, 0.03, 0.02], "evidence": "dark object at the bottom edge of the side image (and a red strip at (635,539) cut by the edge); not a cube: never touch, never go to x > 0.68"}
+],
+ "plan_summary": "Calibrate the side camera with fingertips, locate all objects, survey every cube and bowl with the wrist camera and refit the side camera, then 6 transfers (2 red -> orange-red bowl at left, 2 dark-green -> teal bowl top right, 2 yellow -> orange-yellow bowl bottom right), nearest cube first, releasing the 2 cubes of a bowl at +-2.2 cm in y from its centre; finally open gripper and return to the start joints."}

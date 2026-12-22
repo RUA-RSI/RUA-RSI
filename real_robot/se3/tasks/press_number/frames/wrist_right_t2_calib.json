@@ -1,0 +1,33 @@
+{
+ "width": 640,
+ "height": 360,
+ "fovy_deg": 58.0,
+ "fx": 324.72859594885625,
+ "fy": 324.72859594885625,
+ "cx": 319.5,
+ "cy": 179.5,
+ "pos": [
+  0.1939037289990943,
+  -0.6052757433677868,
+  0.22991736873581342
+ ],
+ "rot": [
+  [
+   0.01558322186046307,
+   0.5054937514441135,
+   -0.8626895330577529
+  ],
+  [
+   -0.9995925348002693,
+   0.028512161756480414,
+   -0.0013494456431669688
+  ],
+  [
+   0.02391500717163081,
+   0.8623590458057064,
+   0.5057320916740915
+  ]
+ ],
+ "convention": "upright image, u=column right, v=row down; rot is world-from-camera (MuJoCo: camera looks along -z, +y up); depth = metres along the optical axis",
+ "source": "i2rt CAD mount on the gripper + forward kinematics of the recorded joints"
+}

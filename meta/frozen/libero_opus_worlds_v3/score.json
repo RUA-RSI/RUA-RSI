@@ -1,0 +1,1755 @@
+{
+ "n": 36,
+ "success": 35,
+ "rate": 0.9722222222222222,
+ "episodes": [
+  {
+   "task": "10_t0_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 310,
+   "budget": 520,
+   "real_steps": 5,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the ceramic drinking vessel that is commonly used for hot beverages on the dining dish and position the dessert made from milk sugar and cocoa to the side of the dining dish that aligns with the east when facing north",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "white_mug": [
+      -0.0195,
+      -0.0014
+     ],
+     "chocolate_pudding": [
+      0.012,
+      0.0153
+     ],
+     "plate": [
+      -0.0054,
+      0.0132
+     ],
+     "red_mug": [
+      0.0066,
+      -0.0124
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 64.5,
+   "agent_error": null
+  },
+  {
+   "task": "10_t0_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 285,
+   "budget": 520,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the ceramic drinking vessel that is commonly used for hot beverages on the dining dish and position the dessert made from milk sugar and cocoa to the side of the dining dish that aligns with the east when facing north",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "white_mug": [
+      -0.0009,
+      0.013
+     ],
+     "chocolate_pudding": [
+      0.0043,
+      -0.01
+     ],
+     "plate": [
+      -0.014,
+      -0.0102
+     ],
+     "red_mug": [
+      0.004,
+      0.0098
+     ]
+    },
+    "move_during": {
+     "body": "white_mug",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 60.6,
+   "agent_error": null
+  },
+  {
+   "task": "10_t0_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 303,
+   "budget": 520,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the ceramic drinking vessel that is commonly used for hot beverages on the dining dish and position the dessert made from milk sugar and cocoa to the side of the dining dish that aligns with the east when facing north",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "white_mug": [
+      0.0106,
+      0.0063
+     ],
+     "chocolate_pudding": [
+      0.005,
+      -0.015
+     ],
+     "plate": [
+      0.0119,
+      0.008
+     ],
+     "red_mug": [
+      -0.0115,
+      0.0015
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 63.4,
+   "agent_error": null
+  },
+  {
+   "task": "10_t35_i5",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 314,
+   "budget": 520,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place white mug on left plate and yellow-white mug on right plate",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "left_plate": [
+      -0.0195,
+      -0.0014
+     ],
+     "right_plate": [
+      0.012,
+      0.0153
+     ],
+     "white_mug": [
+      -0.0054,
+      0.0132
+     ],
+     "yellow_white_mug": [
+      0.0066,
+      -0.0124
+     ]
+    },
+    "move_during": {
+     "body": "left_plate",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 52.0,
+   "agent_error": null
+  },
+  {
+   "task": "10_t35_i5",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 310,
+   "budget": 520,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place white mug on left plate and yellow-white mug on right plate",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "left_plate": [
+      -0.0009,
+      0.013
+     ],
+     "right_plate": [
+      0.0043,
+      -0.01
+     ],
+     "white_mug": [
+      -0.014,
+      -0.0102
+     ],
+     "yellow_white_mug": [
+      0.004,
+      0.0098
+     ]
+    },
+    "move_during": {
+     "body": "white_mug",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 67.8,
+   "agent_error": null
+  },
+  {
+   "task": "10_t35_i5",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 311,
+   "budget": 520,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place white mug on left plate and yellow-white mug on right plate",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "left_plate": [
+      0.0106,
+      0.0063
+     ],
+     "right_plate": [
+      0.005,
+      -0.015
+     ],
+     "white_mug": [
+      0.0119,
+      0.008
+     ],
+     "yellow_white_mug": [
+      -0.0115,
+      0.0015
+     ]
+    },
+    "move_during": {
+     "body": "left_plate",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 56.6,
+   "agent_error": null
+  },
+  {
+   "task": "10_t93_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 441,
+   "budget": 520,
+   "real_steps": 10,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the alphabet soup and the tomato sauce inside the basket",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "alphabet_soup": [
+      -0.0195,
+      -0.0014
+     ],
+     "tomato_sauce": [
+      0.012,
+      0.0153
+     ],
+     "basket": [
+      -0.0054,
+      0.0132
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 106.2,
+   "agent_error": null
+  },
+  {
+   "task": "10_t93_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 318,
+   "budget": 520,
+   "real_steps": 6,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the alphabet soup and the tomato sauce inside the basket",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "alphabet_soup": [
+      -0.0009,
+      0.013
+     ],
+     "tomato_sauce": [
+      0.0043,
+      -0.01
+     ],
+     "basket": [
+      -0.014,
+      -0.0102
+     ]
+    },
+    "move_during": {
+     "body": "alphabet_soup",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 72.6,
+   "agent_error": null
+  },
+  {
+   "task": "10_t93_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 326,
+   "budget": 520,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the alphabet soup and the tomato sauce inside the basket",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "alphabet_soup": [
+      0.0106,
+      0.0063
+     ],
+     "tomato_sauce": [
+      0.005,
+      -0.015
+     ],
+     "basket": [
+      0.0119,
+      0.008
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 72.9,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t15_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 146,
+   "budget": 300,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the cream cheese on the bowl",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "cream_cheese": [
+      -0.0195,
+      -0.0014
+     ],
+     "bowl": [
+      0.012,
+      0.0153
+     ],
+     "plate": [
+      -0.0054,
+      0.0132
+     ],
+     "bottle": [
+      0.0066,
+      -0.0124
+     ],
+     "stove": [
+      -0.0098,
+      -0.0032
+     ]
+    },
+    "move_during": {
+     "body": "bowl",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 64.4,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t15_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 156,
+   "budget": 300,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the cream cheese on the bowl",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "cream_cheese": [
+      -0.0009,
+      0.013
+     ],
+     "bowl": [
+      0.0043,
+      -0.01
+     ],
+     "plate": [
+      -0.014,
+      -0.0102
+     ],
+     "bottle": [
+      0.004,
+      0.0098
+     ],
+     "stove": [
+      -0.0026,
+      0.0164
+     ]
+    },
+    "move_during": {
+     "body": "cream_cheese",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 46.7,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t15_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 145,
+   "budget": 300,
+   "real_steps": 2,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the cream cheese on the bowl",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "cream_cheese": [
+      0.0106,
+      0.0063
+     ],
+     "bowl": [
+      0.005,
+      -0.015
+     ],
+     "plate": [
+      0.0119,
+      0.008
+     ],
+     "bottle": [
+      -0.0115,
+      0.0015
+     ],
+     "stove": [
+      -0.0011,
+      -0.0111
+     ]
+    },
+    "move_during": {
+     "body": "bowl",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 42.5,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t39_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": false,
+   "steps_used": 286,
+   "budget": 300,
+   "real_steps": 8,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the wine container in the holder",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "wine_bottle": [
+      -0.0195,
+      -0.0014
+     ],
+     "cabinet": [
+      0.012,
+      0.0153
+     ],
+     "plate": [
+      -0.0054,
+      0.0132
+     ],
+     "stove": [
+      0.0066,
+      -0.0124
+     ],
+     "blue_box": [
+      -0.0098,
+      -0.0032
+     ],
+     "bowl": [
+      0.0003,
+      -0.0154
+     ]
+    },
+    "move_during": {
+     "error": "'wine_rack' has no free joint"
+    },
+    "observation": "noise"
+   },
+   "agent_s": 131.5,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t39_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": false,
+   "steps_used": 296,
+   "budget": 300,
+   "real_steps": 9,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the wine container in the holder",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "wine_bottle": [
+      -0.0009,
+      0.013
+     ],
+     "cabinet": [
+      0.0043,
+      -0.01
+     ],
+     "plate": [
+      -0.014,
+      -0.0102
+     ],
+     "stove": [
+      0.004,
+      0.0098
+     ],
+     "blue_box": [
+      -0.0026,
+      0.0164
+     ],
+     "bowl": [
+      -0.0106,
+      -0.0044
+     ]
+    },
+    "move_during": {
+     "body": "wine_bottle",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 210.1,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t39_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 213,
+   "budget": 300,
+   "real_steps": 9,
+   "status": "live",
+   "service_error": null,
+   "instruction": "place the wine container in the holder",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "wine_bottle": [
+      0.0106,
+      0.0063
+     ],
+     "cabinet": [
+      0.005,
+      -0.015
+     ],
+     "plate": [
+      0.0119,
+      0.008
+     ],
+     "stove": [
+      -0.0115,
+      0.0015
+     ],
+     "blue_box": [
+      -0.0011,
+      -0.0111
+     ],
+     "bowl": [
+      -0.0118,
+      0.0096
+     ]
+    },
+    "move_during": {
+     "error": "'wine_rack' has no free joint"
+    }
+   },
+   "agent_s": 163.3,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t5_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 166,
+   "budget": 300,
+   "real_steps": 5,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the wine bottle on the top of the drawer",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "wine_bottle": [
+      -0.0195,
+      -0.0014
+     ],
+     "rack": [
+      0.012,
+      0.0153
+     ],
+     "bowl": [
+      -0.0054,
+      0.0132
+     ],
+     "plate": [
+      0.0066,
+      -0.0124
+     ],
+     "blue_box": [
+      -0.0098,
+      -0.0032
+     ]
+    },
+    "move_during": {
+     "error": "'drawer_cabinet' has no free joint"
+    },
+    "observation": "noise"
+   },
+   "agent_s": 71.8,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t5_i0",
+   "seed": 2,
+   "success": false,
+   "success_at_end": false,
+   "steps_used": 55,
+   "budget": 300,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the wine bottle on the top of the drawer",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "wine_bottle": [
+      -0.0009,
+      0.013
+     ],
+     "rack": [
+      0.0043,
+      -0.01
+     ],
+     "bowl": [
+      -0.014,
+      -0.0102
+     ],
+     "plate": [
+      0.004,
+      0.0098
+     ],
+     "blue_box": [
+      -0.0026,
+      0.0164
+     ]
+    },
+    "move_during": {
+     "body": "wine_bottle",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 89.2,
+   "agent_error": null
+  },
+  {
+   "task": "goal_t5_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 300,
+   "budget": 300,
+   "real_steps": 6,
+   "status": "live",
+   "service_error": null,
+   "instruction": "put the wine bottle on the top of the drawer",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "wine_bottle": [
+      0.0106,
+      0.0063
+     ],
+     "rack": [
+      0.005,
+      -0.015
+     ],
+     "bowl": [
+      0.0119,
+      0.008
+     ],
+     "plate": [
+      -0.0115,
+      0.0015
+     ],
+     "blue_box": [
+      -0.0011,
+      -0.0111
+     ]
+    },
+    "move_during": {
+     "error": "'drawer_cabinet' has no free joint"
+    }
+   },
+   "agent_s": 93.4,
+   "agent_error": null
+  },
+  {
+   "task": "object_t23_i1",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 190,
+   "budget": 280,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the tomato sauce and place it in the basket",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "tomato_sauce": [
+      -0.0195,
+      -0.0014
+     ],
+     "basket": [
+      0.012,
+      0.0153
+     ],
+     "bbq_sauce": [
+      -0.0054,
+      0.0132
+     ],
+     "milk": [
+      0.0066,
+      -0.0124
+     ],
+     "orange_juice": [
+      -0.0098,
+      -0.0032
+     ],
+     "butter": [
+      0.0003,
+      -0.0154
+     ],
+     "small_box": [
+      -0.0086,
+      0.0157
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 50.6,
+   "agent_error": null
+  },
+  {
+   "task": "object_t23_i1",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 186,
+   "budget": 280,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the tomato sauce and place it in the basket",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "tomato_sauce": [
+      -0.0009,
+      0.013
+     ],
+     "basket": [
+      0.0043,
+      -0.01
+     ],
+     "bbq_sauce": [
+      -0.014,
+      -0.0102
+     ],
+     "milk": [
+      0.004,
+      0.0098
+     ],
+     "orange_juice": [
+      -0.0026,
+      0.0164
+     ],
+     "butter": [
+      -0.0106,
+      -0.0044
+     ],
+     "small_box": [
+      -0.0152,
+      0.0069
+     ]
+    },
+    "move_during": {
+     "body": "tomato_sauce",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 58.5,
+   "agent_error": null
+  },
+  {
+   "task": "object_t23_i1",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 190,
+   "budget": 280,
+   "real_steps": 2,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the tomato sauce and place it in the basket",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "tomato_sauce": [
+      0.0106,
+      0.0063
+     ],
+     "basket": [
+      0.005,
+      -0.015
+     ],
+     "bbq_sauce": [
+      0.0119,
+      0.008
+     ],
+     "milk": [
+      -0.0115,
+      0.0015
+     ],
+     "orange_juice": [
+      -0.0011,
+      -0.0111
+     ],
+     "butter": [
+      -0.0118,
+      0.0096
+     ],
+     "small_box": [
+      -0.0144,
+      0.0067
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 44.1,
+   "agent_error": null
+  },
+  {
+   "task": "object_t48_i4",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 202,
+   "budget": 280,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the alphabet soup and place it in the basket",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "alphabet_soup": [
+      -0.0195,
+      -0.0014
+     ],
+     "basket": [
+      0.012,
+      0.0153
+     ],
+     "cream_cheese": [
+      -0.0054,
+      0.0132
+     ],
+     "butter": [
+      0.0066,
+      -0.0124
+     ],
+     "green_bottle": [
+      -0.0098,
+      -0.0032
+     ],
+     "red_box": [
+      0.0003,
+      -0.0154
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 81.6,
+   "agent_error": null
+  },
+  {
+   "task": "object_t48_i4",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 211,
+   "budget": 280,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the alphabet soup and place it in the basket",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "alphabet_soup": [
+      -0.0009,
+      0.013
+     ],
+     "basket": [
+      0.0043,
+      -0.01
+     ],
+     "cream_cheese": [
+      -0.014,
+      -0.0102
+     ],
+     "butter": [
+      0.004,
+      0.0098
+     ],
+     "green_bottle": [
+      -0.0026,
+      0.0164
+     ],
+     "red_box": [
+      -0.0106,
+      -0.0044
+     ]
+    },
+    "move_during": {
+     "body": "alphabet_soup",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 87.4,
+   "agent_error": null
+  },
+  {
+   "task": "object_t48_i4",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 267,
+   "budget": 280,
+   "real_steps": 8,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the alphabet soup and place it in the basket",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "alphabet_soup": [
+      0.0106,
+      0.0063
+     ],
+     "basket": [
+      0.005,
+      -0.015
+     ],
+     "cream_cheese": [
+      0.0119,
+      0.008
+     ],
+     "butter": [
+      -0.0115,
+      0.0015
+     ],
+     "green_bottle": [
+      -0.0011,
+      -0.0111
+     ],
+     "red_box": [
+      -0.0118,
+      0.0096
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 82.5,
+   "agent_error": null
+  },
+  {
+   "task": "object_t7_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 160,
+   "budget": 280,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the orange juice and place it in the basket",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "orange_juice": [
+      -0.0195,
+      -0.0014
+     ],
+     "basket": [
+      0.012,
+      0.0153
+     ],
+     "bottle_front": [
+      -0.0054,
+      0.0132
+     ],
+     "bottle_green": [
+      0.0066,
+      -0.0124
+     ],
+     "bottle_left": [
+      -0.0098,
+      -0.0032
+     ],
+     "butter": [
+      0.0003,
+      -0.0154
+     ],
+     "pudding": [
+      -0.0086,
+      0.0157
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 45.3,
+   "agent_error": null
+  },
+  {
+   "task": "object_t7_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 156,
+   "budget": 280,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the orange juice and place it in the basket",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "orange_juice": [
+      -0.0009,
+      0.013
+     ],
+     "basket": [
+      0.0043,
+      -0.01
+     ],
+     "bottle_front": [
+      -0.014,
+      -0.0102
+     ],
+     "bottle_green": [
+      0.004,
+      0.0098
+     ],
+     "bottle_left": [
+      -0.0026,
+      0.0164
+     ],
+     "butter": [
+      -0.0106,
+      -0.0044
+     ],
+     "pudding": [
+      -0.0152,
+      0.0069
+     ]
+    },
+    "move_during": {
+     "body": "orange_juice",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 45.2,
+   "agent_error": null
+  },
+  {
+   "task": "object_t7_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 159,
+   "budget": 280,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the orange juice and place it in the basket",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "orange_juice": [
+      0.0106,
+      0.0063
+     ],
+     "basket": [
+      0.005,
+      -0.015
+     ],
+     "bottle_front": [
+      0.0119,
+      0.008
+     ],
+     "bottle_green": [
+      -0.0115,
+      0.0015
+     ],
+     "bottle_left": [
+      -0.0011,
+      -0.0111
+     ],
+     "butter": [
+      -0.0118,
+      0.0096
+     ],
+     "pudding": [
+      -0.0144,
+      0.0067
+     ]
+    },
+    "move_during": {
+     "body": "basket",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 37.1,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t22_i3",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 161,
+   "budget": 220,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl next to the plate and place it on the plate",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "akita_black_bowl": [
+      -0.0195,
+      -0.0014
+     ],
+     "other_black_bowl": [
+      0.012,
+      0.0153
+     ],
+     "can": [
+      -0.0054,
+      0.0132
+     ],
+     "cookies": [
+      0.0066,
+      -0.0124
+     ],
+     "stove": [
+      -0.0098,
+      -0.0032
+     ],
+     "cabinet": [
+      0.0003,
+      -0.0154
+     ],
+     "plate": [
+      -0.0086,
+      0.0157
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 51.4,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t22_i3",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 167,
+   "budget": 220,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl next to the plate and place it on the plate",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "akita_black_bowl": [
+      -0.0009,
+      0.013
+     ],
+     "other_black_bowl": [
+      0.0043,
+      -0.01
+     ],
+     "can": [
+      -0.014,
+      -0.0102
+     ],
+     "cookies": [
+      0.004,
+      0.0098
+     ],
+     "stove": [
+      -0.0026,
+      0.0164
+     ],
+     "cabinet": [
+      -0.0106,
+      -0.0044
+     ],
+     "plate": [
+      -0.0152,
+      0.0069
+     ]
+    },
+    "move_during": {
+     "body": "akita_black_bowl",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 47.5,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t22_i3",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 159,
+   "budget": 220,
+   "real_steps": 4,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl next to the plate and place it on the plate",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "akita_black_bowl": [
+      0.0106,
+      0.0063
+     ],
+     "other_black_bowl": [
+      0.005,
+      -0.015
+     ],
+     "can": [
+      0.0119,
+      0.008
+     ],
+     "cookies": [
+      -0.0115,
+      0.0015
+     ],
+     "stove": [
+      -0.0011,
+      -0.0111
+     ],
+     "cabinet": [
+      -0.0118,
+      0.0096
+     ],
+     "plate": [
+      -0.0144,
+      0.0067
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 46.5,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t70_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 156,
+   "budget": 220,
+   "real_steps": 5,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the ramekin and place it on the plate",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "cabinet": [
+      -0.0195,
+      -0.0014
+     ],
+     "stove": [
+      0.012,
+      0.0153
+     ],
+     "plate": [
+      -0.0054,
+      0.0132
+     ],
+     "cookie_box": [
+      0.0066,
+      -0.0124
+     ],
+     "other_bowl": [
+      -0.0098,
+      -0.0032
+     ],
+     "ramekin": [
+      0.0003,
+      -0.0154
+     ],
+     "black_bowl": [
+      -0.0086,
+      0.0157
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 88.4,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t70_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 193,
+   "budget": 220,
+   "real_steps": 6,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the ramekin and place it on the plate",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "cabinet": [
+      -0.0009,
+      0.013
+     ],
+     "stove": [
+      0.0043,
+      -0.01
+     ],
+     "plate": [
+      -0.014,
+      -0.0102
+     ],
+     "cookie_box": [
+      0.004,
+      0.0098
+     ],
+     "other_bowl": [
+      -0.0026,
+      0.0164
+     ],
+     "ramekin": [
+      -0.0106,
+      -0.0044
+     ],
+     "black_bowl": [
+      -0.0152,
+      0.0069
+     ]
+    },
+    "move_during": {
+     "body": "black_bowl",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 84.0,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t70_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 161,
+   "budget": 220,
+   "real_steps": 3,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the ramekin and place it on the plate",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "cabinet": [
+      0.0106,
+      0.0063
+     ],
+     "stove": [
+      0.005,
+      -0.015
+     ],
+     "plate": [
+      0.0119,
+      0.008
+     ],
+     "cookie_box": [
+      -0.0115,
+      0.0015
+     ],
+     "other_bowl": [
+      -0.0011,
+      -0.0111
+     ],
+     "ramekin": [
+      -0.0118,
+      0.0096
+     ],
+     "black_bowl": [
+      -0.0144,
+      0.0067
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 61.0,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t81_i0",
+   "seed": 1,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 200,
+   "budget": 220,
+   "real_steps": 7,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+   "randomization": {
+    "seed": 1,
+    "shift": {
+     "tray_bowl": [
+      -0.0195,
+      -0.0014
+     ],
+     "cookie_box": [
+      0.012,
+      0.0153
+     ],
+     "ramekin": [
+      -0.0054,
+      0.0132
+     ],
+     "wooden_cabinet": [
+      0.0066,
+      -0.0124
+     ],
+     "akita_black_bowl": [
+      -0.0098,
+      -0.0032
+     ],
+     "plate": [
+      0.0003,
+      -0.0154
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      0.007,
+      -0.0517
+     ]
+    },
+    "observation": "noise"
+   },
+   "agent_s": 90.1,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t81_i0",
+   "seed": 2,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 190,
+   "budget": 220,
+   "real_steps": 5,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+   "randomization": {
+    "seed": 2,
+    "shift": {
+     "tray_bowl": [
+      -0.0009,
+      0.013
+     ],
+     "cookie_box": [
+      0.0043,
+      -0.01
+     ],
+     "ramekin": [
+      -0.014,
+      -0.0102
+     ],
+     "wooden_cabinet": [
+      0.004,
+      0.0098
+     ],
+     "akita_black_bowl": [
+      -0.0026,
+      0.0164
+     ],
+     "plate": [
+      -0.0106,
+      -0.0044
+     ]
+    },
+    "move_during": {
+     "body": "akita_black_bowl",
+     "shift_xy": [
+      -0.0513,
+      -0.0059
+     ]
+    },
+    "observation": "light x1.31"
+   },
+   "agent_s": 70.7,
+   "agent_error": null
+  },
+  {
+   "task": "spatial_t81_i0",
+   "seed": 3,
+   "success": true,
+   "success_at_end": true,
+   "steps_used": 197,
+   "budget": 220,
+   "real_steps": 6,
+   "status": "live",
+   "service_error": null,
+   "instruction": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+   "randomization": {
+    "seed": 3,
+    "shift": {
+     "tray_bowl": [
+      0.0106,
+      0.0063
+     ],
+     "cookie_box": [
+      0.005,
+      -0.015
+     ],
+     "ramekin": [
+      0.0119,
+      0.008
+     ],
+     "wooden_cabinet": [
+      -0.0115,
+      0.0015
+     ],
+     "akita_black_bowl": [
+      -0.0011,
+      -0.0111
+     ],
+     "plate": [
+      -0.0118,
+      0.0096
+     ]
+    },
+    "move_during": {
+     "body": "plate",
+     "shift_xy": [
+      -0.0346,
+      -0.0029
+     ]
+    }
+   },
+   "agent_s": 70.2,
+   "agent_error": null
+  }
+ ]
+}

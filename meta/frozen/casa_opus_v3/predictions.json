@@ -1,0 +1,5 @@
+[
+ {"change": "tilt_to keeps the current grip (no accidental open)", "fixes": ["rc_atomic_PickPlaceCounterToCabinet_s2000"]},
+ {"change": "prune unused skills and merge duplicate harness rules", "fixes": []},
+ {"change": "CARRY STALLED / go stopped often just slow arm: retry in shorter legs", "fixes": []}
+]

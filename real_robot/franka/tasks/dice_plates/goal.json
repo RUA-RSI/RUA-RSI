@@ -1,0 +1,11 @@
+{"objects": [
+ {"name": "plate_stack_navy", "pixel_side": [362, 205], "xyz_estimate": [0.52, -0.13, 0.0], "size_m": [0.235, 0.235, 0.025],
+  "evidence": "dark navy round plate, ~231 px across (~0.24 m at z=0); thin orange-red rim visible under its bottom-right edge (side image) -> a second plate below. Probably 2 plates."},
+ {"name": "plate_stack_teal", "pixel_side": [684, 193], "xyz_estimate": [0.515, 0.19, 0.0], "size_m": [0.235, 0.235, 0.025],
+  "evidence": "teal round plate same size; thin orange/yellow rim visible along its bottom edge -> a second plate below. Probably 2 plates. Its far rim is also seen at the top of the wrist t0 image."},
+ {"name": "die", "pixel_side": [541, 345], "xyz_estimate": [0.667, 0.045, 0.04], "size_m": [0.08, 0.08, 0.08],
+  "evidence": "saturated red cube with black round pips, ~94 px wide in side image -> ~8 cm (top at z 0.08 is 0.875x camera distance); top face shows 4 pips; front face visible below it. Faces aligned roughly with base axes (yaw ~0)."},
+ {"name": "yellow_tape_marks", "pixel_side": [178, 186], "xyz_estimate": [0.50, -0.43, 0.0], "size_m": [0.02, 0.05, 0.0],
+  "evidence": "small yellow tape strips on the table at (178,186), (786,310), (760,120) — markers, not task objects; ignore."}
+],
+ "plan_summary": "Count plates in every stack (side-image rim colours + wrist side views of each stack): t0 shows 2+2 = 4 (uncertain, recount live). Measure the die top face with the wrist camera. Roll the die 90 deg at a time (press closed fingertips on the top face and drag around the leading bottom edge) along face normals that keep it on bare table, until the face with N pips is on top (at most ~5 rolls; 0 if already N; T==7-N needs 2 rolls along one axis). Then open gripper and go_home. In the t0 layout N=4 and the top already shows 4, so only verification and finish would be needed — but the layout changes every episode."}

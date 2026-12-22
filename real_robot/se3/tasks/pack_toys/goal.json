@@ -1,0 +1,18 @@
+{"objects": [
+ {"name": "toy_car", "pixel_topdown": [213, 245], "xyz": [0.355, 0.040, 0.0], "size_m": [0.12, 0.05, 0.035],
+  "evidence": "orange die-cast sports car (McLaren-like) left of the box; wrist_left shows it from above at (268,245)-(268,360): windshield + short nose at the far (+x) end, rear louvres toward the arm, so FRONT = +x now",
+  "measured_with": "wrist_left t0 ray onto z=0.035 (front tip x=0.41, width 0.049); topdown puts it ~6-9 cm further +x (topdown calib bias)"},
+ {"name": "hammer", "pixel_topdown": [430, 195], "xyz": [0.525, -0.72, 0.015], "size_m": [0.35, 0.10, 0.03],
+  "evidence": "claw hammer, red/orange + black rubber handle with orange ring at the end, grey steel head; head (FRONT) at topdown (392,176) / wrist_right (300,150), handle end topdown (477,216) / wrist_right (580,240). Front direction ~54 deg (toward +x,+y)",
+  "measured_with": "wrist_right t0 rays at z=0.015: head end (0.627,-0.58), handle end (0.422,-0.86)"},
+ {"name": "red_shoe", "pixel_topdown": [385, 235], "xyz": [0.42, -0.555, 0.0], "size_m": [0.26, 0.09, 0.07],
+  "evidence": "red knit sneaker right of the box; heel collar + pull tab with white dots at the near (arm) end in wrist_right (230,330), toe at far end, so FRONT (toe) = +x, ~+7 deg",
+  "measured_with": "wrist_right t0 at z=0.06 (heel ~(0.31,-0.56), sides y -0.52/-0.60); length is a guess (toe partly hidden)"},
+ {"name": "toothbrush", "pixel_topdown": [446, 240], "xyz": [0.386, -0.758, 0.0], "size_m": [0.19, 0.015, 0.015],
+  "evidence": "light-blue manual toothbrush lying right of the shoe; bristle head at the far (+x) end: wrist_right (487,213), handle runs to the bottom of the image. FRONT (head) ~ -19 deg",
+  "measured_with": "wrist_right t0 at z=0.012: tip (0.476,-0.789), handle (0.364,-0.75)"},
+ {"name": "box (target, do not move)", "pixel_topdown": [290, 200], "xyz": [0.496, -0.261, 0.0], "size_m": [0.365, 0.379, 0.105],
+  "evidence": "open cardboard box ('Open-source AI Hardware' printed on its right wall), flaps standing up on the far and right sides; rotated -22 deg (its near wall runs from (0.397,-0.016) to (0.255,-0.367))",
+  "measured_with": "near-left top corner triangulated topdown+wrist_left (0.397,-0.016,0.108); near wall from wrist_left at z=0.105; right wall from wrist_right at z=0.105"}
+],
+ "plan_summary": "Fronts: car = nose/windshield end, hammer = head, shoe = toe, toothbrush = bristle head; all now point roughly +x and must end pointing +y (left). Order: shoe (right arm, heel-pinch, turn +83 deg, into box near-right), toothbrush (right arm, turn +109 deg, box right-far strip), hammer (right arm grasps handle at the head end, low carry around the box, sets it down on the table along +y at (0.20,-0.50); left arm picks it and puts it into the box far row), car (left arm, turn +90 deg, on the left part of the box / on top of the shoe). Box is only reachable in its near ~0.16-0.2 m; stacking is allowed. Then open both grippers and go_home both."}

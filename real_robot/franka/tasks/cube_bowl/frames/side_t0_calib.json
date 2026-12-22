@@ -1,0 +1,13 @@
+{
+ "width": 960,
+ "height": 540,
+ "fx": 683.541015625,
+ "fy": 683.1283569335938,
+ "cx": 485.87939453125,
+ "cy": 288.104248046875,
+ "fovy_deg": 43.13187852861793,
+ "pos": null,
+ "rot": null,
+ "convention": "upright image, u=column right, v=row down; rot is base-from-camera (MuJoCo: the camera looks along -z, +y up); no depth",
+ "source": "intrinsics: factory calibration of this camera; pose not provided"
+}

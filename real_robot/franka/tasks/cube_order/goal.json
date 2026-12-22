@@ -1,0 +1,13 @@
+{"objects": [
+ {"name": "cell_0", "pixel_side": [78, 247], "xyz_estimate": [0.498, -0.381, 0.0], "size_m": [0.137, 0.105], "evidence": "white paper rectangle, leftmost; holds the purple cube"},
+ {"name": "cell_1", "pixel_side": [230, 243], "xyz_estimate": [0.498, -0.230, 0.0], "size_m": [0.135, 0.104], "evidence": "white paper; holds red"},
+ {"name": "cell_2", "pixel_side": [376, 244], "xyz_estimate": [0.501, -0.082, 0.0], "size_m": [0.135, 0.103], "evidence": "white paper, EMPTY at t0 (the buffer)"},
+ {"name": "cell_3", "pixel_side": [522, 243], "xyz_estimate": [0.502, 0.066, 0.0], "size_m": [0.135, 0.103], "evidence": "white paper; holds blue"},
+ {"name": "cell_4", "pixel_side": [680, 242], "xyz_estimate": [0.503, 0.226, 0.0], "size_m": [0.134, 0.105], "evidence": "white paper; holds yellow"},
+ {"name": "cell_5", "pixel_side": [856, 243], "xyz_estimate": [0.506, 0.406, 0.0], "size_m": [0.139, 0.116], "evidence": "white paper, rightmost; holds green"},
+ {"name": "purple_cube", "pixel_side": [73, 219], "xyz_estimate": [0.481, -0.383, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "very dark violet cube, median RGB ~(30,32,50): red/blue ~0.6 (blue cube has ~0.15); rotated ~15-30 deg"},
+ {"name": "red_cube", "pixel_side": [221, 238], "xyz_estimate": [0.503, -0.233, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "saturated red ~(104,28,25), rotated ~10 deg"},
+ {"name": "blue_cube", "pixel_side": [526, 237], "xyz_estimate": [0.504, 0.069, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "saturated blue ~(10,35,67), axis aligned"},
+ {"name": "yellow_cube", "pixel_side": [680, 245], "xyz_estimate": [0.508, 0.221, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "yellow ~(149,131,48)"},
+ {"name": "green_cube", "pixel_side": [863, 256], "xyz_estimate": [0.51, 0.40, 0.0125], "size_m": [0.025, 0.025, 0.025], "evidence": "dark green ~(21,56,44), rotated ~25 deg"}],
+ "plan_summary": "Side view left->right at t0: purple, red, EMPTY, blue, yellow, green (image left = base -y). Target R,Y,G,B,P. BFS minimum = 4 moves (4 cubes must change cell, one chain through the hole): yellow 4->2, blue 3->4, green 5->3, purple 0->5; final [empty, R, Y, G, B, P]. Red never moves. Then gripper open, arm back to start posture."}

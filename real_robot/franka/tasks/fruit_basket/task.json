@@ -1,0 +1,6 @@
+{
+ "task": "fruit_basket",
+ "instruction": "Two blue baskets stand on the table: the one on the left in the side view is empty (a colander), the one on the right\nholds a pile of toy fruits and vegetables. Pick up all the fruits and put them into the empty basket. The fruits are the\nbanana, the orange (tangerine) and the mango; the corn, the eggplant and the napa cabbage are vegetables and stay in\ntheir basket.\nYou may temporarily set vegetables down on the table if they are in the way. By the end, every vegetable must be\nback in the right basket.\n\nSuccess: All three fruits rest inside the left (formerly empty) basket. All vegetables rest inside the right (original) basket:\nnone is left on the table and none is in the left basket. Neither basket is moved or tipped over. Gripper open, arm\nback in the start posture.\n\nScene variation: The positions of the two baskets are fixed across episodes. The positions and orientations of the objects inside the\nright basket are fully randomized in every episode; the set of fruits and vegetables is always the same.\nThe first side frame shows one such layout.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording fruit_basket"
+}

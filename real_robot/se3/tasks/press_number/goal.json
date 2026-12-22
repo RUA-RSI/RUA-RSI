@@ -1,0 +1,45 @@
+{
+  "objects": [
+    {
+      "name": "left_button",
+      "pixel_topdown": [226, 248],
+      "xyz": [0.341, -0.011, 0.048],
+      "size_m": [0.08, 0.08, 0.056],
+      "evidence": "Round button with black base and light green cap at left side of table (topdown [226, 248], wrist_left [316, 325]). Has wooden number card '9' directly behind it.",
+      "measured_with": "wrist_left ray_plane at cap height z=0.048m and cross-checked with topdown"
+    },
+    {
+      "name": "middle_button",
+      "pixel_topdown": [316, 248],
+      "xyz": [0.345, -0.315, 0.048],
+      "size_m": [0.08, 0.08, 0.056],
+      "evidence": "Round button with black base and teal/cyan cap in the middle of the table (topdown [316, 248], left edge in wrist_left [630, 300], right edge in wrist_right [4, 288]). Has wooden number card '1' directly behind it.",
+      "measured_with": "wrist_left and wrist_right edge projections at z=0.048m cross-checked with topdown"
+    },
+    {
+      "name": "right_button",
+      "pixel_topdown": [415, 245],
+      "xyz": [0.327, -0.636, 0.048],
+      "size_m": [0.08, 0.08, 0.056],
+      "evidence": "Round button with black base and blue cap on the right side of the table (topdown [415, 245], wrist_right [364, 322]). Has no number card behind it, so it is the confirm button.",
+      "measured_with": "wrist_right ray_plane at cap height z=0.048m and cross-checked with topdown"
+    },
+    {
+      "name": "card_9",
+      "pixel_topdown": [236, 212],
+      "xyz": [0.489, -0.033, 0.003],
+      "size_m": [0.09, 0.06, 0.005],
+      "evidence": "Wooden cutout digit '9' lying flat on the table behind the left (light green) button (topdown [236, 212], wrist_left [330, 240]). Indicates left button must be pressed 9 times.",
+      "measured_with": "wrist_left ray_plane at z=0.003m cross-checked with topdown"
+    },
+    {
+      "name": "card_1",
+      "pixel_topdown": [316, 212],
+      "xyz": [0.477, -0.324, 0.003],
+      "size_m": [0.09, 0.05, 0.005],
+      "evidence": "Wooden cutout digit '1' lying flat on the table behind the middle (teal) button (topdown [316, 212], wrist_left [560, 235], wrist_right [75, 225]). Indicates middle button must be pressed 1 time.",
+      "measured_with": "wrist_left and wrist_right ray_plane at z=0.003m cross-checked with topdown"
+    }
+  ],
+  "plan_summary": "1. Measure exact positions of left_button, middle_button, and right_button using wrist cameras from ~18 cm above each button. 2. Press left_button (light green, card '9') 9 times using the left arm. 3. Press right_button (blue confirm button, no card) 1 time using the right arm. 4. Press middle_button (teal, card '1') 1 time using the left or right arm. 5. Press right_button (blue confirm button) 1 time using the right arm. 6. Return both arms to their home start poses."
+}

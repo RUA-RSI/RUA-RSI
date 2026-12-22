@@ -1,0 +1,10 @@
+{
+ "parent": "v4",
+ "proposal": "p005",
+ "kind": "improve",
+ "agent_ok": true,
+ "changed_lines": 178,
+ "size_lines": 1268,
+ "parent_size_lines": 1110,
+ "critic_flags": 0
+}

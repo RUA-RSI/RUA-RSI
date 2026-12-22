@@ -1,0 +1,83 @@
+{
+ "run": "plug_charger_opus_r0@se3real_v2_1022",
+ "backend": "claude",
+ "model": "us.anthropic.claude-opus-5-5",
+ "minutes_limit": 90.0,
+ "own_world_successes": 1,
+ "practice": [
+  {
+   "perturb_seed": null,
+   "success": true,
+   "first_success_step": 416,
+   "steps_used": 417,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 1,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 404,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 2,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 420,
+   "policy": "finished",
+   "error": null
+  },
+  {
+   "perturb_seed": 3,
+   "success": false,
+   "first_success_step": null,
+   "steps_used": 407,
+   "policy": "finished",
+   "error": null
+  }
+ ],
+ "selection": {
+  "scripted_dry_runs": {
+   "task": "plug_charger",
+   "own": [
+    1,
+    4
+   ],
+   "cross": [
+    0,
+    18
+   ],
+   "twin": {
+    "success": false,
+    "steps": 448,
+    "details": {},
+    "status": "finished",
+    "error": []
+   },
+   "world_hosted": [
+    0,
+    18
+   ],
+   "score": 0.062,
+   "median_steps": 417
+  },
+  "stage2_rehearsals_on_twin": {
+   "success": 3,
+   "trials": 3,
+   "steps_of_successes": [
+    650,
+    1164,
+    993
+   ],
+   "minutes_of_successes": [
+    7.6,
+    7.8,
+    6.8
+   ],
+   "stage2_agent": "Claude Opus 5.5"
+  }
+ },
+ "stage": "RUA-RSI v2 stage 1: world built from the first real frames only (no depth); harness and skills developed and tested in that world"
+}

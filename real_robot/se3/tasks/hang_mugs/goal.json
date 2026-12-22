@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "name": "left_mug",
+      "pixel_topdown": [
+        259,
+        305
+      ],
+      "xyz": [
+        0.19,
+        -0.14,
+        0.04
+      ],
+      "size_m": [
+        0.12,
+        0.08,
+        0.08
+      ],
+      "evidence": "Near-left round open vessel; pale exterior, brown interior, loop handle towards image top near (261,284). No visible digits. Not visible in left wrist at start.",
+      "measured_with": "Overhead ray at assumed rim z=0.08; xyz is body center, uncertainty xy 0.03 m and height 0.02 m. Requires wrist remeasurement.",
+      "body_size_m": [
+        0.08,
+        0.08,
+        0.08
+      ]
+    },
+    {
+      "name": "right_mug",
+      "pixel_topdown": [
+        362,
+        255
+      ],
+      "xyz": [
+        0.34,
+        -0.45,
+        0.04
+      ],
+      "size_m": [
+        0.11,
+        0.12,
+        0.08
+      ],
+      "evidence": "Far-right round open vessel; cream/light exterior, ochre interior, handle towards upper-right (376,244). Right wrist rim near (65,250), handle near (168,280), partly clipped/occluded by finger. No visible digits.",
+      "measured_with": "Overhead rim ray at z=0.08 gives (0.333,-0.448); right wrist far rim ray (70,250) gives (0.358,-0.446), consistent as an edge rather than center. Not an exact correspondence; uncertainty 0.025 m.",
+      "body_size_m": [
+        0.085,
+        0.085,
+        0.08
+      ]
+    },
+    {
+      "name": "wooden_mug_rack",
+      "pixel_topdown": [
+        308,
+        281
+      ],
+      "xyz": [
+        0.268,
+        -0.276,
+        0.01
+      ],
+      "size_m": [
+        0.25,
+        0.25,
+        0.27
+      ],
+      "evidence": "Tan circular base centered near (309,287), upright post, thin projecting pegs at several heights. Upper side endpoints approx (263,251),(354,255); lower endpoints approx (279,271),(337,277). A rearward/upward projection ends (312,229). Exact peg count, slant and heights unresolved; no text.",
+      "measured_with": "Overhead plane base z=0.01 only. Upper lateral pegs initially modelled at z=0.23, radius 0.12 m, lower at z=0.12. Entire rack needs exact wrist measurement; +/-0.04 m."
+    }
+  ],
+  "plan_summary": "Two visible mugs, no order or numeric labels. Remeasure mugs and rack from wrist views; grasp each mug by its body, lift and orient its handle plane to a free horizontal peg, insert peg through handle, lower onto peg, visually verify support before opening, release and retreat. Use distinct opposite-side pegs, then return both empty arms to recorded start. Do not assume an apparent overlap is a completed hang."
+}

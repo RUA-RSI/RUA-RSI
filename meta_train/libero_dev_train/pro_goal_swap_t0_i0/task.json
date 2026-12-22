@@ -1,0 +1,7 @@
+{
+ "benchmark": "libero_pro",
+ "suite": "libero_goal_swap",
+ "task": 0,
+ "init": 0,
+ "instruction": "open the middle layer of the drawer"
+}

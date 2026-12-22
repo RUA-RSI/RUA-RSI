@@ -1,0 +1,11 @@
+policy_name: RUA_RSI
+protocol: ws
+host: localhost
+port: 0
+bench_name: RoboDojo
+task_name: null
+env_cfg_type: arx_x5_rua_rsi
+seed: null
+action_type: joint
+eval_batch: false
+# Runs in-process through rua_rsi_main.py (no policy server); see rua_rsi/robodojo/README.md in RUA-RSI.

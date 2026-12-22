@@ -1,0 +1,16 @@
+# RoboCasa365, 50 held-out kitchen scenes (seeds 1000-1049): Direct, Online and RUA-RSI for Claude Opus 5.5 and GPT-6
+# Astra. The practice world runs RoboCasa's own PandaOmron (set RUA_RSI_ROBOCASA_PYTHON and RUA_RSI_RC_PRACTICE_PYTHON).
+name: robocasa_heldout
+defaults: {img_hw: 512, auth: bedrock}
+limits: {claude: 10, codex: 10}
+start_gap_s: {claude: 3, codex: 4}
+scenario_sets:
+  heldout50:
+    - {file: benchmarks/robocasa/heldout50.json}
+jobs:
+  - {arm: opus_direct, set: heldout50, backend: claude, model: us.anthropic.claude-opus-5-5, mode: direct, timeout_min: 20}
+  - {arm: astra_direct, set: heldout50, backend: codex, model: openai.gpt-6-astra, mode: direct, timeout_min: 20}
+  - {arm: opus_online, set: heldout50, backend: claude, model: us.anthropic.claude-opus-5-5, mode: online, timeout_min: 40}
+  - {arm: astra_online, set: heldout50, backend: codex, model: openai.gpt-6-astra, mode: online, timeout_min: 40}
+  - {arm: opus_rsi, set: heldout50, backend: claude, model: us.anthropic.claude-opus-5-5, mode: rsi, timeout_min: 40, real_min: 30, practice_gate: 2}
+  - {arm: astra_rsi, set: heldout50, backend: codex, model: openai.gpt-6-astra, mode: rsi, timeout_min: 40, real_min: 30, practice_gate: 2}

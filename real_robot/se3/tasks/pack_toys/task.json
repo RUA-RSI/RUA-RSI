@@ -1,0 +1,6 @@
+{
+ "task": "pack_toys",
+ "max_steps": 4800,
+ "instruction": "Put all four objects that are on the table, the toy car, the hammer, the red shoe and the toothbrush, into the open cardboard box, each lying with its front end pointing left (toward the left arm). Leave the box where it is and do not turn it. Then let go and bring both arms back to their start pose.",
+ "source": "robodojo task-03 recording, first frames only"
+}

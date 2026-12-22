@@ -1,0 +1,20 @@
+config_name: arx_x5   # the layouts live under Eval_Layout/RoboDojo/<config_name>
+
+config:
+  sim: sim_config
+  scene: default
+  robot: dual_x5
+  camera: camera_config_rua_rsi
+
+# arx_x5 with metric depth and camera calibration (RUA-RSI's agents read RGB-D + calibration)
+observation:
+  collect_freq: 25
+  robot:
+    joint_states: true
+    world_ee_state: true
+  vision:
+    approximate_depth: false
+    depth: true
+    intrinsic_matrix: true
+    extrinsic_matrix: true
+    shape: true

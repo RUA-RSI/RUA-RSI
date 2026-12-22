@@ -1,0 +1,6 @@
+{
+ "task": "cover_blocks",
+ "max_steps": 2400,
+ "instruction": "Three small blocks stand in a row on the table, and three cups stand upside down in front of them. Cover the blocks with the cups one at a time from left to right (the block nearest the left arm first), keeping every cup upside down, and remember which block is under which cup. Then uncover them one at a time in this order: the green block, the dark blue block, then the light blue (cyan) block. Finally bring both arms back to their start pose.",
+ "source": "robodojo task-13 recording, first frames only"
+}

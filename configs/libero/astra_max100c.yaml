@@ -1,0 +1,15 @@
+# GPT-6 Astra (Codex on Amazon Bedrock) on held-out LIBERO-MAX 100c. RUA-RSI-Meta uses the Meta Harness evolved with
+# Claude Opus 5.5, unchanged. Direct (20 min), RUA-RSI and RUA-RSI-Meta (40 min stage 1 + 30 min live).
+# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json.
+name: astra_max100c
+defaults: {img_hw: 512, backend: codex, auth: bedrock, model: openai.gpt-6-astra}
+limits: {codex: 12}
+start_gap_s: {codex: 5}
+order: scene
+scenario_sets:
+  max100c:
+    - {file: benchmarks/v1/libero_max100c.json}
+jobs:
+  - {arm: astra_direct, set: max100c, mode: direct, timeout_min: 20}
+  - {arm: astra_rsi, set: max100c, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: astra_meta_rsi, set: max100c, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/libero_opus_v9/library}

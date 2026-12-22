@@ -1,0 +1,6 @@
+{
+ "task": "cube_bowl",
+ "instruction": "Put each cube into the bowl of the same colour.\n\nColour mapping (the colours do not match exactly):\n- red cubes -> the orange-red bowl\n- yellow cubes -> the orange-yellow bowl\n- dark-green cubes -> the teal (blue-green) bowl\n\nSuccess: every cube rests inside the bowl of its colour (not on the rim, not outside). Bowls are not moved or knocked over, distractors are not disturbed. Gripper open, arm back in its start posture.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording cube_bowl"
+}

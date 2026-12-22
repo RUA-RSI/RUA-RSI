@@ -1,0 +1,9 @@
+{"objects": [
+ {"name": "white_charger", "pixel_topdown": [347, 265], "xyz": [0.30, -0.405, 0.013], "size_m": [0.027, 0.027, 0.027],
+  "evidence": "small white/beige cube (~12 px in topdown) on the table right of the strip's right end, between the arms; its near (-x) face looks darker/bluish with dark marks = probably the prongs, pointing horizontally towards the arms. Not visible in either wrist frame at t0.",
+  "measured_with": "topdown only, pixel_to_plane z=0 gives (0.337,-0.399); corrected by the topdown bias measured on the strip (topdown reads ~3.5-5 cm too far in +x here) -> ~(0.30,-0.405). Uncertain +-3 cm: MUST be re-measured with a wrist camera."},
+ {"name": "power_strip", "pixel_topdown": [290, 238], "xyz": [0.40, -0.237, 0.0135], "size_m": [0.31, 0.05, 0.027],
+  "evidence": "white 6-outlet US power strip, red rocker switch at its left end (topdown u~255,v~245), cord leaves to the left/back; outlets on its top face (two slots + round ground hole each). Seen in topdown, left wrist (plug end + outlets, u 420-640 v 260-360) and right wrist (right end, u 0-80 v 235-300).",
+  "measured_with": "wrist_left and wrist_right pixel_to_plane at z=0.027 (top face): near top edge runs from (0.372,-0.084) to (0.38-0.40,-0.39); top height 0.024-0.027 from the right-wrist end-face edge. Topdown disagrees by ~4 cm in x (known topdown bias)."}
+],
+ "plan_summary": "Right arm: re-measure the charger and the strip's rightmost free outlet with the wrist camera; grasp the charger from above across the two faces beside its prongs; turn it so the prongs point at the right arm's base; tilt the gripper to ~90 deg so the prongs point down; move above the outlet, align the prong line with the slots, press down (small spiral search) until the charger body sits on the strip; open, back away; both arms go home. One charger, any one socket."}

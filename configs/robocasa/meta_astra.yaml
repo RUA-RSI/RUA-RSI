@@ -1,0 +1,11 @@
+# RoboCasa365, the same 50 held-out scenes: RUA-RSI-Meta for GPT-6 Astra, from the Meta Harness evolved on the
+# RoboCasa development scenes (meta/frozen/casa_astra_v5).
+name: robocasa_meta_astra
+defaults: {img_hw: 512, auth: bedrock}
+limits: {claude: 6, codex: 6}
+start_gap_s: {claude: 3, codex: 4}
+scenario_sets:
+  heldout50:
+    - {file: benchmarks/robocasa/heldout50.json}
+jobs:
+  - {arm: astra_metarsi_v5, set: heldout50, backend: codex, model: openai.gpt-6-astra, mode: rsi, timeout_min: 40, real_min: 30, practice_gate: 2, library: meta/frozen/casa_astra_v5/library}

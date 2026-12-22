@@ -1,0 +1,14 @@
+# Held-out LIBERO-Plus, round 2 (280 scenes, no task in an earlier set). Claude Opus 5.5.
+# Direct (20 min), RUA-RSI and RUA-RSI-Meta (40 min stage 1 + 30 min live).
+name: opus_round2_plus_test280b
+defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
+limits: {claude: 20}
+start_gap_s: {claude: 5}
+order: scene
+scenario_sets:
+  plus_test280b:
+    - {file: benchmarks/v1/libero_plus_test280b.json}
+jobs:
+  - {arm: opus_direct, set: plus_test280b, mode: direct, timeout_min: 20}
+  - {arm: opus_rsi, set: plus_test280b, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: opus_meta_rsi, set: plus_test280b, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/libero_opus_v9/library}

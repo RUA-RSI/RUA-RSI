@@ -1,0 +1,16 @@
+# The four methods on the first 4 held-out RoboCasa365 scenes, with the budgets of the paper. RUA-RSI-Meta starts from the
+# RoboCasa Meta Harness. Needs RUA_RSI_ROBOCASA_PYTHON (RoboCasa's own Python) and, for the practice robot,
+# RUA_RSI_RC_PRACTICE_PYTHON.
+name: four_methods_robocasa
+defaults: {img_hw: 512, backend: codex, auth: subscription}
+limits: {codex: 4}
+start_gap_s: {codex: 5}
+order: scene
+scenario_sets:
+  casa4:
+    - {file: benchmarks/robocasa/heldout50.json, first: 4}
+jobs:
+  - {arm: direct, set: casa4, mode: direct, timeout_min: 20}
+  - {arm: online, set: casa4, mode: online, timeout_min: 40}
+  - {arm: rua_rsi, set: casa4, mode: rsi, timeout_min: 40, real_min: 30}
+  - {arm: rua_rsi_meta, set: casa4, mode: meta_rsi, timeout_min: 40, real_min: 30, library: meta/frozen/casa_astra_v5/library}

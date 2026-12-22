@@ -1,0 +1,13 @@
+{"objects": [
+ {"name": "toaster", "pixel_side": [505, 150], "xyz_estimate": [0.475, 0.018, 0.0], "size_m": [0.09, 0.145, 0.115],
+  "evidence": "light teal/turquoise toy toaster, glossy, chrome dial on its front face (facing the side camera, +x), chrome lever knob on its +y side (image right, u~600 v~145). Front bottom edge at v~210 -> x~0.52 on the table. Fixed position across episodes. Top height not measurable without depth (0.10-0.12 assumed)."},
+ {"name": "bread_back", "pixel_side": [500, 85], "xyz_estimate": [0.465, 0.010, 0.17], "size_m": [0.013, 0.088, 0.09],
+  "evidence": "toy bread slice standing upright in the toaster opening, farther from the camera (higher in the image, crust top at v~72). Tan crumb face, orange crust band along the top. 8.8 cm wide along y (u 448-555). Top z is ambiguous from one view (0.14-0.17): measured on the robot by locate_slices2."},
+ {"name": "bread_front", "pixel_side": [500, 120], "xyz_estimate": [0.495, 0.010, 0.155], "size_m": [0.013, 0.088, 0.09],
+  "evidence": "second identical slice, in front of the first (crust top at v~107). Back slice appears to stick up ~1-2 cm more (similar apparent width despite being farther away)."},
+ {"name": "plate_orange", "pixel_side": [345, 330], "xyz_estimate": [0.645, -0.143, 0.0], "size_m": [0.15, 0.15, 0.015],
+  "evidence": "saturated red-orange round plate (hue ~15 deg, redder and more saturated than the bread crust, hue ~30), ~15 cm, shallow rim. POSITION RANDOM PER EPISODE."},
+ {"name": "plate_blue", "pixel_side": [717, 335], "xyz_estimate": [0.656, 0.217, 0.0], "size_m": [0.15, 0.15, 0.015],
+  "evidence": "dark petrol-blue round plate (hue ~200, dark), ~15 cm; the toaster is a much lighter, brighter teal. POSITION RANDOM PER EPISODE."}],
+ "ignore": "yellow tape marks on the table, the robot base / cable at the bottom edge of the side image",
+ "plan_summary": "camera check -> find both plates (side, then wrist refine) -> measure both slices (wrist views A and C) -> pinch the higher slice by its top edge (fingers closing along x, pads above the other slice's top), lift straight out, lay it on plate 1 -> re-measure, pinch the remaining slice, lay it on plate 2 -> open, go home. Either slice on either plate; one per plate."}

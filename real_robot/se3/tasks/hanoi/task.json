@@ -1,0 +1,6 @@
+{
+ "task": "hanoi",
+ "max_steps": 5600,
+ "source": "real recording hanota-derived-robodojo-task-34, first frames",
+ "instruction": "Move the stack of three pieces from its peg to the peg at the left-arm end of the wooden board (the end nearest the left arm), one piece at a time, never putting a larger piece on a smaller one. Any peg on the board may be used in between."
+}

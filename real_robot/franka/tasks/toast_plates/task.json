@@ -1,0 +1,6 @@
+{
+ "task": "toast_plates",
+ "instruction": "Take the two slices of bread out of the toaster and put them on the two plates, one slice per plate.\n\nSuccess: Each plate holds exactly one slice of bread, resting on the plate (not on the rim, not on the table). Either slice may\ngo on either plate. The toaster is not moved or knocked over. Gripper open, arm back in the start posture.\n\nScene variation: The toaster's position is fixed across episodes. The positions of the two plates (orange and dark blue) are randomized\nin each episode; The first side frame shows one such layout.",
+ "max_steps": 12000,
+ "source": "first frames of the station's recording toast_plates"
+}
