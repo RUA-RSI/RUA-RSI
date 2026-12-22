@@ -44,6 +44,22 @@ def test_load_case_checks_the_case(monkeypatch: pytest.MonkeyPatch) -> None:
     assert load_case(0, case_id=held[0]["case_id"])["event"] == held[0]["event"]
 
 
+def test_the_case_reaches_the_reality_server(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from rua_rsi import loop
+    from rua_rsi.reality import libero_max_env, server
+
+    seen: dict = {}
+    monkeypatch.setattr(loop, "server_env", lambda task: {})
+    monkeypatch.setattr(loop.subprocess, "Popen", lambda cmd, **kw: seen.update(cmd=cmd) or (_ for _ in ()).throw(KeyboardInterrupt))
+    with pytest.raises(KeyboardInterrupt):    # stop where the server process would start
+        loop._start_server(loop.TaskSpec("libero_10", 0, benchmark="libero_max", case_id="the-case"), tmp_path)
+    argv = seen["cmd"][seen["cmd"].index("rua_rsi.reality.server") + 1:]
+    monkeypatch.setattr(libero_max_env, "LiberoMaxReality", lambda *a, **kw: seen.update(args=a, **kw))
+    monkeypatch.setattr(server, "serve", lambda *a: None)
+    server.main(argv)
+    assert seen["args"][:2] == (0, "intervention") and seen["case_id"] == "the-case"
+
+
 def test_every_libero_max_set_names_cases_that_exist() -> None:
     known = {e["case_id"]: (f.name, i) for f in CASES_DIR.glob("libero_max*.json") for i, e in enumerate(json.loads(f.read_text()))}
     assert len(known) == 800    # LIBERO-MAX Lite, each case in one file
