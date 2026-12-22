@@ -40,6 +40,7 @@ sandbox and reaches the robot through a socket.
 ## Install
 
 ```bash
+sudo apt install bubblewrap                          # the agents' sandbox
 git clone https://github.com/RUA-RSI/RUA-RSI.git
 bash RUA-RSI/scripts/setup_env.sh /path/to/workdir   # a venv with LIBERO (robosuite 1.4, MuJoCo 3.3) and this package
 source /path/to/workdir/rua_rsi_env.sh
@@ -54,13 +55,14 @@ LIBERO-PRO, LIBERO-Plus, LIBERO-MAX, RoboCasa365 and RoboDojo each need their ow
 
 ## Run
 
-One LIBERO scene, with nothing more than the install above and a Claude Code login:
+A first run on one LIBERO scene needs only the install above and Claude Code. Log in with `claude setup-token` and export
+the token as `CLAUDE_CODE_OAUTH_TOKEN`, or use an API key with `--auth api_key`.
 
 ```bash
 rua-rsi run --suite libero_object --task 0 --mode rsi --backend claude --timeout-min 40 --real-min 30
 ```
 
-One held-out LIBERO-MAX scene with each method:
+One held-out LIBERO-MAX scene with each method, from the repository folder:
 
 ```bash
 export RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json   # the scene file that --task counts in
