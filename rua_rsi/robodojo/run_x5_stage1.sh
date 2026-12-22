@@ -21,7 +21,7 @@ export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl GALLIUM_DRIVER=llvmpipe PATH=$HOME/.l
 unset DISPLAY WAYLAND_DISPLAY
 source ~/miniconda3/etc/profile.d/conda.sh && conda activate rua_rsi_arm
 export CLAUDE_CODE_OAUTH_TOKEN=$(cat secrets/claude_oauth_token)
-cd RUA_RSI && python -u -m rua_rsi.robodojo.driver --stage1-only --run-root ~/project/rua_rsi/$root \
+cd RUA-RSI && python -u -m rua_rsi.robodojo.driver --stage1-only --run-root ~/project/rua_rsi/$root \
   --out ~/project/rua_rsi/runs/$name --backend claude --auth subscription --model claude-opus-5-5 --mode rsi \
   --timeout-min 60 --real-min 40 --parallel 6 --idle-exit-min 5 --max-weekly ${MAXW:-0.85} >> ../logs/$name.log 2>&1
 echo "[x5 stage1] done $(date)" >> ../logs/$name.log

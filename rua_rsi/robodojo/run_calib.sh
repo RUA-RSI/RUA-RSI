@@ -4,7 +4,7 @@
 WIN="${RUA_RSI_RD_WIN:?set RUA_RSI_RD_WIN to the Windows-side rua_rsi folder (RoboDojo, venv, runs) as seen from WSL}"
 set -uo pipefail
 task=$1; eps=$2; name=$3; gpu=${4:-0}
-WR=~/project/rua_rsi/RUA_RSI/rua_rsi/robodojo
+WR=~/project/rua_rsi/RUA-RSI/rua_rsi/robodojo
 root=$WIN/runs/$name
 mkdir -p "$root" ~/project/rua_rsi/logs
 RUA_RSI_RD_GPU=$gpu bash $WR/run_win.sh "$task" 0 "$eps" "$name" 30 > ~/project/rua_rsi/logs/$name.win.log 2>&1 &

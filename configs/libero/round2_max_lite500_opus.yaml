@@ -1,6 +1,5 @@
 # Held-out LIBERO-MAX, round 2: the 500 cases of the official Lite track in no other set, so that the sets together
 # cover all 800 Lite cases. Claude Opus 5.5. Direct (20 min), RUA-RSI and RUA-RSI-Meta (40 min stage 1 + 30 min live).
-# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max_lite_rest500.json.
 name: opus_round2_max_lite500
 defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
 limits: {claude: 20}

@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
         if a.ping and b is not None:
             from ..harness.workspace import write_py_wrapper
             from ..sandbox import SandboxSpec
-            tmp = Path(tempfile.mkdtemp(prefix="wrsi_doctor_"))
+            tmp = Path(tempfile.mkdtemp(prefix="rua_doctor_"))
             ws, meta = tmp / "ws", tmp / "meta"
             ws.mkdir()
             write_py_wrapper(ws)

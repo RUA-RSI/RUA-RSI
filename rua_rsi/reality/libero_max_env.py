@@ -24,20 +24,38 @@ import numpy as np
 
 from .libero_env import CAMERAS, SUITE_MAX_STEPS, LiberoReality, StepBudgetExceeded, _torch_full_load
 
-CASES_FILE = Path(__file__).resolve().parents[2] / "benchmarks" / "v1" / "libero_max100.json"
+CASES_DIR = Path(__file__).resolve().parents[2] / "benchmarks" / "v1"
+CASES_FILE = CASES_DIR / "libero_max100.json"
 WARMUP = 10  # LIBERO-MAX: policy steps start after 10 settle steps (CosmosInterventionEnv.warmup_steps)
 
 
-def load_case(index: int, cases_file: str | os.PathLike | None = None) -> dict[str, Any]:
-    entries = json.loads(Path(cases_file or os.environ.get("RUA_RSI_LIBERO_MAX_CASES") or CASES_FILE).read_text())
-    return entries[int(index)]
+def load_case(index: int, cases_file: str | os.PathLike | None = None, case_id: str | None = None) -> dict[str, Any]:
+    """Entry ``index`` of a case file: ``cases_file``, else $RUA_RSI_LIBERO_MAX_CASES, else the file that holds ``case_id``.
+
+    The same index is another scene in another file, so a scene set names its cases: with ``case_id`` the entry must be
+    that case. Without one (a single hand-typed run) the default file is benchmarks/v1/libero_max100.json."""
+    named = cases_file or os.environ.get("RUA_RSI_LIBERO_MAX_CASES")
+    if case_id and not named:
+        for f in sorted(CASES_DIR.glob("libero_max*.json")):
+            hit = next((e for e in json.loads(f.read_text()) if e["case_id"] == case_id), None)
+            if hit is not None:
+                return hit
+        raise ValueError(f"LIBERO-MAX case {case_id!r} is in no file of {CASES_DIR}; set RUA_RSI_LIBERO_MAX_CASES to its case file")
+    entries = json.loads(Path(named or CASES_FILE).read_text())
+    if not 0 <= int(index) < len(entries):
+        raise ValueError(f"LIBERO-MAX case {index} does not exist: {named or CASES_FILE} has {len(entries)} cases")
+    entry = entries[int(index)]
+    if case_id and entry["case_id"] != case_id:
+        raise ValueError(f"LIBERO-MAX case mismatch: the scene is {case_id!r}, but entry {index} of {named} is {entry['case_id']!r}. "
+                         "Point RUA_RSI_LIBERO_MAX_CASES to the file the scenes come from, or unset it")
+    return entry
 
 
 class LiberoMaxReality(LiberoReality):
-    """One LIBERO-MAX case (index into benchmarks/v1/libero_max100.json) on the image-only robot API."""
+    """One LIBERO-MAX case (an entry of a case file, see ``load_case``) on the image-only robot API."""
 
     def __init__(self, index: int, arm: str = "intervention", img_hw: int = 256, max_steps: int | None = None,
-                 settle_steps: int = WARMUP, record_every: int = 2) -> None:
+                 settle_steps: int = WARMUP, record_every: int = 2, case_id: str | None = None) -> None:
         if arm not in ("intervention", "control"):
             raise ValueError("arm must be intervention (Dynamic) or control (Base)")
         os.environ.setdefault("MUJOCO_GL", "egl")
@@ -56,7 +74,7 @@ class LiberoMaxReality(LiberoReality):
         from libero_max.runtime import InterventionRuntime, TriggerContext
         from libero_max.substrate import load_case_task
 
-        entry = load_case(index)
+        entry = load_case(index, case_id=case_id)
         case = entry["case"]
         self.case, self.case_id, self.arm = case, case["case_id"], arm
         self.event_type = case["scenario"]["change_type"]

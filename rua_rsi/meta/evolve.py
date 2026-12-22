@@ -164,7 +164,8 @@ def run_episode(a: argparse.Namespace, version: Path, task: Path, seed: int, des
         bench = ["--benchmark", tj["benchmark"], "--suite", tj["suite"], "--init", str(tj.get("init", 0)), "--img-hw", "512"]
         task_arg = str(tj["task"])
         if tj.get("cases"):   # LIBERO-MAX: the case file that gives this scene its event
-            extra_env["RUA_RSI_LIBERO_MAX_CASES"] = str(Path(tj["cases"]).resolve())
+            cases = Path(tj["cases"])   # as written, or relative to this repository
+            extra_env["RUA_RSI_LIBERO_MAX_CASES"] = str((cases if cases.exists() else Path(__file__).parents[2] / cases).resolve())
     elif getattr(a, "benchmark", "sim") == "se3":   # the SE3 station twin: the task by name, the layout by seed
         bench = ["--benchmark", "se3", "--suite", json.loads((task / "task.json").read_text())["task"], "--img-hw", "360"]
     else:
@@ -452,6 +453,8 @@ def propose(a: argparse.Namespace, k: int, parent: Path, prune: bool = False) ->
         if state["n"] == 0 and diff and a.critic:
             c = critique(diff)
             state["critic"].append(c)
+            if not c["ok"]:
+                log(a, f"WARNING p{k:03d}: the critic call failed ({c['error']}); this change goes on without its review")
             if c.get("flags"):
                 notes.append("A reviewer flagged these additions as specific to the training tasks (not general). Remove them or "
                              "state them generally (by object category or procedure), or keep one only if you can say in "
@@ -465,6 +468,7 @@ def propose(a: argparse.Namespace, k: int, parent: Path, prune: bool = False) ->
     res = backend.run(prompt, ws, log_path=pdir / "agent_events.jsonl", meta_dir=pdir / "agent", sandbox=sandbox, followup=followup)
     (pdir / "agent_result.json").write_text(json.dumps(res.to_json(), indent=1, default=str))
     (pdir / "critic.json").write_text(json.dumps(state["critic"], indent=1))
+    critic, flags = critic_status(a.critic, state["critic"]), sum(len(c.get("flags", [])) for c in state["critic"])
     probs = validate(cand, str(ws / "py"))
     if probs:
         log(a, f"p{k:03d} (parent {parent.name}): invalid, not evaluated: {probs[:3]}")
@@ -480,11 +484,17 @@ def propose(a: argparse.Namespace, k: int, parent: Path, prune: bool = False) ->
     shutil.copytree(cand / "library", v / "library", ignore=shutil.ignore_patterns("__pycache__"))
     (v / "meta.json").write_text(json.dumps({"parent": parent.name, "proposal": pdir.name, "kind": "prune" if prune else "improve",
                                              "agent_ok": res.ok, "changed_lines": n_changed, "size_lines": s_cand,
-                                             "parent_size_lines": s_par,
-                                             "critic_flags": sum(len(c.get("flags", [])) for c in state["critic"])}, indent=1))
+                                             "parent_size_lines": s_par, "critic": critic, "critic_flags": flags}, indent=1))
     log(a, f"p{k:03d} ({'prune' if prune else 'improve'}, parent {parent.name}) -> {v.name}: {n_changed} lines changed, "
-           f"size {s_par} -> {s_cand}, critic flags {sum(len(c.get('flags', [])) for c in state['critic'])}")
+           f"size {s_par} -> {s_cand}, critic {critic}, {flags} flags")
     return v
+
+
+def critic_status(on: bool, calls: list[dict[str, Any]]) -> str:
+    """What a version's meta.json says about its review: off (--no-critic), not_called (no change to review), ok or failed."""
+    if not on:
+        return "off"
+    return "not_called" if not calls else "ok" if all(c["ok"] for c in calls) else "failed"
 
 
 def log(a: argparse.Namespace, msg: str) -> None:
@@ -517,7 +527,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--live-min", type=float, default=20.0)
     ap.add_argument("--proposer-min", type=float, default=45.0)
     ap.add_argument("--max-change", type=int, default=250, help="changed lines (harness + skills) allowed per improving proposal")
-    ap.add_argument("--no-critic", dest="critic", action="store_false")
+    ap.add_argument("--no-critic", dest="critic", action="store_false",
+                    help="do not let a second model review the changes (the critic needs $RUA_RSI_CRITIC_API_KEY or a key file)")
     ap.add_argument("--no-prune", dest="prune", action="store_false")
     ap.add_argument("--only-eval", default="", help="comma list: of the unscored versions found at the start, evaluate only these "
                     "(a new stage seeded with copies of an earlier store; the others stay unscored and are not candidates)")
@@ -525,6 +536,12 @@ def main(argv: list[str] | None = None) -> None:
     a.seeds = [int(x) for x in str(a.seeds).split(",") if x.strip()]
     a.val_seeds = [int(x) for x in str(a.val_seeds).split(",") if x.strip()]
     a.gpus = parse_gpus(a.gpus)
+    if a.critic:
+        from .critic import has_key
+
+        if not has_key():
+            ap.error("the critic has no API key: set RUA_RSI_CRITIC_API_KEY (or RUA_RSI_CRITIC_API_KEY_FILE), "
+                     "or pass --no-critic to evolve without it")
     out = Path(a.out).resolve()
     (out / "store").mkdir(parents=True, exist_ok=True)
     log(a, f"start: train={a.train} ({len(sim_tasks(a.train))}) val={a.val} ({len(sim_tasks(a.val))}) seeds={a.seeds} "

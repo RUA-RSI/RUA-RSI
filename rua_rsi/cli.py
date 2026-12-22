@@ -20,6 +20,7 @@ from .loop import REPO_ROOT, AgentSpec, TaskSpec, check_backends, exec_policy, r
 
 BENCHMARKS = ["libero", "libero_pro", "libero_plus", "libero_max", "robocasa", "sim", "se3", "se3_station", "franka_station"]
 MODES = ["direct", "online", "rsi", "meta_rsi", "meta_real", "rsi_cont3"]
+CASE_HELP = "libero_max: the case_id the scene must be (scene sets pass it; --task is then checked against it)"
 
 
 def task_id(text: str) -> int | str:
@@ -43,6 +44,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--seed", type=int, default=0)
     r.add_argument("--max-steps", type=int)
     r.add_argument("--img-hw", type=int, default=512, help="camera resolution (square)")
+    r.add_argument("--case-id", help=CASE_HELP)
     r.add_argument("--backend", default="codex", choices=["claude", "codex", "local"])
     r.add_argument("--auth", default="subscription", choices=["subscription", "api_key", "bedrock", "none"])
     r.add_argument("--model", help="default: gpt-6-astra (codex; openai.gpt-6-astra on Bedrock), claude-opus-5-5 (claude); for local, the served model id")
@@ -90,6 +92,7 @@ def main(argv: list[str] | None = None) -> None:
         x.add_argument("--seed", type=int, default=0)
         x.add_argument("--max-steps", type=int)
         x.add_argument("--img-hw", type=int, default=512)
+        x.add_argument("--case-id", help=CASE_HELP)
 
     so = sub.add_parser("observe", help="stage 0: record the first frames of a scene (+ private ground truth)")
     task_args(so)
@@ -144,7 +147,7 @@ def main(argv: list[str] | None = None) -> None:
                          extra={"endpoint": e} if e else {})
 
     def task_of(x: argparse.Namespace) -> TaskSpec:
-        return TaskSpec(x.suite, x.task, x.init, x.seed, img_hw=x.img_hw, max_steps=x.max_steps, benchmark=x.benchmark)
+        return TaskSpec(x.suite, x.task, x.init, x.seed, img_hw=x.img_hw, max_steps=x.max_steps, benchmark=x.benchmark, case_id=x.case_id)
 
     if a.cmd in ("observe", "build-world", "eval-world", "practice", "execute", "pipeline"):
         from . import stages
@@ -207,7 +210,7 @@ def main(argv: list[str] | None = None) -> None:
         print(json.dumps(check_backends(names, a.auth, a.model), indent=1))
         return
     res = run_task(
-        TaskSpec(a.suite, a.task, a.init, a.seed, img_hw=a.img_hw, max_steps=a.max_steps, benchmark=a.benchmark),
+        TaskSpec(a.suite, a.task, a.init, a.seed, img_hw=a.img_hw, max_steps=a.max_steps, benchmark=a.benchmark, case_id=a.case_id),
         AgentSpec(a.backend, "none" if a.backend == "local" else a.auth, a.model, a.mode, a.timeout_min, a.effort,
                   sandbox=not a.no_sandbox, n_perturb=a.n_perturb, practice_gate=getattr(a, "practice_gate", 0), real_min=getattr(a, "real_min", None),
                        extra={"endpoint": a.endpoint} if a.endpoint else {}),

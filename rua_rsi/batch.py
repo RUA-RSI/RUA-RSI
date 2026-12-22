@@ -34,7 +34,7 @@ from typing import Any
 import yaml
 
 RUN_KEYS = ("benchmark", "suite", "task", "init", "seed", "max_steps", "img_hw", "backend", "auth", "model", "effort", "mode",
-            "timeout_min", "library", "n_perturb", "endpoint", "practice_gate", "real_min")
+            "timeout_min", "library", "n_perturb", "endpoint", "practice_gate", "real_min", "case_id")
 
 
 def parse_gpus(text: str) -> list[str]:
@@ -84,8 +84,7 @@ def expand_sets(spec: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
                     scenes = [x for x in scenes if x["suite"] in e["suites"]]
                 for x in scenes[: e.get("first")]:
                     sc = {"benchmark": x.get("benchmark", "libero"), "suite": x["suite"], "task": x["task"], "init": x.get("init", 0)}
-                    if "seed" in x:
-                        sc["seed"] = x["seed"]
+                    sc.update({k: x[k] for k in ("seed", "case_id") if k in x})
                     sc["name"] = scenario_name(sc)
                     lst.append(sc)
                 continue
@@ -114,7 +113,7 @@ def expand_jobs(spec: dict[str, Any]) -> list[dict[str, Any]]:
         for s_idx, sc in enumerate(sets[j["set"]]):
             job = {"auth": "subscription", **defaults, **{k: v for k, v in j.items() if k not in ("set", "arm")},
                    "benchmark": sc["benchmark"], "suite": sc["suite"], "task": sc["task"], "init": sc["init"],
-                   **({"seed": sc["seed"]} if "seed" in sc else {})}
+                   **{k: sc[k] for k in ("seed", "case_id") if k in sc}}
             job["name"] = f'{sc["name"]}_{j["arm"]}'
             set_jobs.append(((set_order.index(j["set"]), s_idx, a_idx), job))
     # scenario-major: every arm of a scenario before the next scenario, sets in the order listed
@@ -185,7 +184,7 @@ def _audit(result: dict[str, Any]) -> int:
     from .loop import audit_agent_log
 
     run_dir = Path(result.get("run_dir") or ".")
-    return len(audit_agent_log([run_dir / "agent_events.jsonl"], [str(run_dir / "workspace"), str(run_dir), "/workspace"]))
+    return len(audit_agent_log([run_dir / f"agent_events{x}.jsonl" for x in ("_evolve", "")], [str(run_dir / "workspace"), str(run_dir), "/workspace"]))
 
 
 def latest_result(job_dir: Path) -> dict[str, Any] | None:
@@ -223,16 +222,34 @@ def needs_rerun(job_dir: Path) -> bool:
     return bool(r.get("service_error")) or (r.get("status") == "no_policy" and not ar.get("ok") and is_transient(ar.get("error")))
 
 
+def _tokens_in(usage: dict[str, Any]) -> int | None:
+    return sum(usage.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")) or None
+
+
+def world_timeline(result: dict[str, Any]) -> dict[str, Any]:
+    """The tool timeline of the stage that builds the world: stage 1 of RUA-RSI, else the run's only stage."""
+    return result.get("timeline_evolve") or result.get("timeline") or {}
+
+
+def last_known(values: list | None) -> Any:
+    """The last value that is known (e.g. the result of the last dry run)."""
+    return next((v for v in reversed(values or []) if v is not None), None)
+
+
 def summarize(job: dict[str, Any], job_dir: Path, returncode: int | None, wall_s: float) -> dict[str, Any]:
+    """One row of summary.json. ``agent_*``, ``*_tokens`` and ``cost_usd`` are the live stage (the only stage of Direct and
+    Online), ``evolve_*`` is stage 1, the rehearsal, and ``cost_total_usd`` is both. The world and dry-run fields come from
+    the stage that built the world."""
     row: dict[str, Any] = {k: job.get(k) for k in ("name", "backend", "mode", "img_hw", "benchmark", "suite", "task", "init")}
     row.update(gpu=job.get("_gpu"), returncode=returncode, wall_s=round(wall_s, 1))
     r = latest_result(job_dir)
     if r is None:
         row["status"] = "no_result"
         return row
-    ar = r.get("agent_result") or {}
-    usage = ar.get("usage") or {}
-    ge, we, pe, tl = r.get("goal_eval") or {}, r.get("world_eval") or {}, r.get("practice_eval") or {}, r.get("timeline") or {}
+    ar, ev = r.get("agent_result") or {}, r.get("agent_result_evolve") or {}
+    usage, usage_ev = ar.get("usage") or {}, ev.get("usage") or {}
+    costs = [x["cost_usd"] for x in (ev, ar) if x.get("cost_usd") is not None]
+    ge, we, tl = r.get("goal_eval") or {}, r.get("world_eval") or {}, world_timeline(r)
     row.update(
         model=(r.get("agent") or {}).get("model") or job.get("model"),
         status=r.get("status"),
@@ -244,11 +261,12 @@ def summarize(job: dict[str, Any], job_dir: Path, returncode: int | None, wall_s
         world_xy_err_m=we.get("mean_xy_err_m"),
         world_target_modeled=we.get("true_target_modeled"),
         world_goal_correct=we.get("world_goal_correct"),
-        world_depth_mae_m=pe.get("depth_mae_m"),
-        in_world_nominal=pe.get("in_world_nominal"),
-        in_world_rate=pe.get("in_world_rate"),
+        world_depth_mae_m=last_known(tl.get("compare_depth_mae_m")),
+        rehearsed_ok=last_known(tl.get("practice_success")),
         steps_used=r.get("steps_used"),
         instruction=(r.get("info") or {}).get("instruction"),
+        evolve_s=(r.get("timings") or {}).get("evolve_s"),
+        evolve_backoff_s=(r.get("timings") or {}).get("evolve_backoff_s"),
         agent_ok=ar.get("ok"),
         agent_s=(r.get("timings") or {}).get("agent_s"),
         agent_backoff_s=(r.get("timings") or {}).get("agent_backoff_s"),
@@ -258,10 +276,13 @@ def summarize(job: dict[str, Any], job_dir: Path, returncode: int | None, wall_s
         first_world_s=tl.get("first_world_init_s"),
         n_compare=tl.get("n_compare"),
         n_practice=tl.get("n_practice"),
-        input_tokens=(usage.get("input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0)
-        + (usage.get("cache_creation_input_tokens") or 0) or None,
+        evolve_input_tokens=_tokens_in(usage_ev),
+        evolve_output_tokens=usage_ev.get("output_tokens"),
+        evolve_cost_usd=ev.get("cost_usd"),
+        input_tokens=_tokens_in(usage),
         output_tokens=usage.get("output_tokens"),
         cost_usd=ar.get("cost_usd"),
+        cost_total_usd=round(sum(costs), 6) if costs else None,
         audit_hits=_audit(r),
         agent_error=ar.get("error"),
         eval_error=r.get("eval_error"),
@@ -296,9 +317,9 @@ def write_report(rows: list[dict[str, Any]], out: Path, spec_name: str) -> None:
     cols = [("job", "name"), ("model", "model"), ("mode", "mode"), ("success", "success"), ("target ok", "target_correct"),
             ("dest ok", "destination_correct"), ("moved", "moved"), ("world cover", "world_coverage"),
             ("world xy err m", "world_xy_err_m"), ("world target ok", "world_goal_correct"), ("depth mae m", "world_depth_mae_m"),
-            ("in-world rate", "in_world_rate"), ("agent s", "agent_s"), ("wait s", "agent_backoff_s"), ("total s", "total_s"),
-            ("1st world s", "first_world_s"),
-            ("#practice", "n_practice"), ("steps", "steps_used"), ("audit", "audit_hits"), ("status", "status")]
+            ("1st world s", "first_world_s"), ("#dry runs", "n_practice"), ("last dry run ok", "rehearsed_ok"),
+            ("stage 1 s", "evolve_s"), ("live s", "agent_s"), ("live wait s", "agent_backoff_s"), ("total s", "total_s"),
+            ("total $", "cost_total_usd"), ("steps", "steps_used"), ("audit", "audit_hits"), ("status", "status")]
     lines = [f"# {spec_name}", "", "| " + " | ".join(c for c, _ in cols) + " |", "|" + " --- |" * len(cols)]
     for r in rows:
         lines.append("| " + " | ".join(_fmt(r.get(k)) for _, k in cols) + " |")
@@ -306,11 +327,12 @@ def write_report(rows: list[dict[str, Any]], out: Path, spec_name: str) -> None:
     for r in rows:
         groups[(r.get("model"), r.get("mode"))].append(r)
     lines += ["", "## By model and mode", "",
-              "| model | mode | runs | success | target ok | world target ok | world cover | in-world rate | mean agent s |",
-              "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+              "| model | mode | runs | success | target ok | world target ok | world cover | last dry run ok | mean stage 1 s | "
+              "mean live s | mean total $ |", "|" + " --- |" * 11]
     for (m, mode), rs in sorted(groups.items(), key=lambda x: (str(x[0][0]), str(x[0][1]))):
         lines.append(f"| {m} | {mode} | {len(rs)} | {_rate(rs, 'success')} | {_rate(rs, 'target_correct')} | "
-                     f"{_rate(rs, 'world_goal_correct')} | {_rate(rs, 'world_coverage')} | {_rate(rs, 'in_world_rate')} | {_rate(rs, 'agent_s')} |")
+                     f"{_rate(rs, 'world_goal_correct')} | {_rate(rs, 'world_coverage')} | {_rate(rs, 'rehearsed_ok')} | "
+                     f"{_rate(rs, 'evolve_s')} | {_rate(rs, 'agent_s')} | {_rate(rs, 'cost_total_usd')} |")
     ok = sum(1 for r in rows if r.get("success"))
     lines += ["", f"{ok}/{len(rows)} succeeded."]
     (out / "summary.md").write_text("\n".join(lines) + "\n")

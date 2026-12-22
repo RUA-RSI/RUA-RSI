@@ -194,7 +194,7 @@ def check(host_ws: Path | None = None) -> str:
     import tempfile
 
     spec = SandboxSpec.default()
-    with tempfile.TemporaryDirectory(prefix="wrsi_sbx_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="rua_sbx_") as tmp:
         ws = Path(host_ws or tmp)
         (ws / "frames").mkdir(exist_ok=True)
         out = subprocess.run(spec.prefix(ws) + [sys.executable, "-c", CHECK_SCRIPT], capture_output=True, text=True, timeout=600)

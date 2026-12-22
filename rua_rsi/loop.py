@@ -54,6 +54,7 @@ class TaskSpec:
     n_frames: int = 3
     benchmark: str = "libero"         # "libero", "libero_pro", "libero_plus", "libero_max" or "robocasa"
     max_arm: str = "intervention"     # libero_max: "intervention" = Dynamic (the event fires), "control" = Base
+    case_id: str | None = None        # libero_max: the case this scene must be (scene sets name it; checked when it loads)
 
 
 @dataclass
@@ -90,7 +91,7 @@ def server_env(task: TaskSpec) -> dict[str, str]:
         # LIBERO-MAX case: its source LIBERO (Plus checkout, or the pinned PRO runtime + substrate data) and its own code
         from .reality.libero_max_env import load_case
 
-        src = load_case(task.task_id)["source"]
+        src = load_case(task.task_id, case_id=task.case_id)["source"]
         if src == "plus":
             root = os.environ.get("RUA_RSI_LIBERO_PLUS_ROOT", str(data_root / "LIBERO-plus"))
             cfg = os.environ.get("RUA_RSI_LIBERO_PLUS_CONFIG", str(data_root / ".libero_plus"))
@@ -124,7 +125,7 @@ def _start_server(task: TaskSpec, run_dir: Path) -> tuple[subprocess.Popen, str,
     agent_key, admin_key = secrets.token_bytes(32), secrets.token_bytes(32)
     (keys / "agent.key").write_bytes(agent_key)
     (keys / "admin.key").write_bytes(admin_key)
-    sock = os.path.join(tempfile.gettempdir(), f"wrsi_{secrets.token_hex(4)}.sock")
+    sock = os.path.join(tempfile.gettempdir(), f"rua_{secrets.token_hex(4)}.sock")
     python = sys.executable
     if task.benchmark == "robocasa":
         python = os.environ.get("RUA_RSI_ROBOCASA_PYTHON") or sys.exit("set RUA_RSI_ROBOCASA_PYTHON to RoboCasa's python")
@@ -137,7 +138,7 @@ def _start_server(task: TaskSpec, run_dir: Path) -> tuple[subprocess.Popen, str,
     if task.max_steps:
         cmd += ["--max-steps", str(task.max_steps)]
     if task.benchmark == "libero_max":
-        cmd += ["--max-arm", task.max_arm]
+        cmd += ["--max-arm", task.max_arm] + (["--case-id", task.case_id] if task.case_id else [])
     log = open(run_dir / "reality_server.log", "w")
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=log, text=True, bufsize=1, env=server_env(task))
     deadline = time.time() + float(os.environ.get("RUA_RSI_SERVER_READY_S", "900"))

@@ -249,13 +249,13 @@ def run_task_live(task: Any, agent: Any, runs_root: Path, library: Path | None =
                 # each time stage 1 finishes, its dry run (test_plan.py, its success.py) is checked and it is resumed
                 # while at least 10 minutes of its time are left (at most practice_gate times): until the plan passes in
                 # its own world, then to keep testing it against what that world only guesses
-                t_start, gates = time.time(), result.setdefault("stage1_gate", [])
+                t_gate, gates = time.time(), result.setdefault("stage1_gate", [])
 
                 def gate() -> str | None:
-                    left = agent.timeout_min * 60 - (time.time() - t_start)
+                    left = agent.timeout_min * 60 - (time.time() - t_gate)
                     msg, summary = metrics.stage1_gate(ws, sandbox.prefix(ws) if sandbox is not None else [], budget)
                     resumed = bool(msg) and left >= 600 and sum(g["resumed"] for g in gates) < agent.practice_gate
-                    gates.append({**summary, "elapsed_s": round(time.time() - t_start, 1), "resumed": resumed})
+                    gates.append({**summary, "elapsed_s": round(time.time() - t_gate, 1), "resumed": resumed})
                     return msg + f" About {int(left // 60)} minutes of stage 1 are left." if resumed else None
             ares, t0, t1 = _stage(backend, agent.timeout_min, prompt, ws, run_dir, meta / "evolve", sandbox, "agent_events_evolve.jsonl",
                                   images, followup=gate)

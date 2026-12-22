@@ -142,14 +142,15 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--max-steps", type=int, default=None)
     ap.add_argument("--max-arm", default="intervention", choices=("intervention", "control"),
                     help="libero_max: Dynamic (the event fires) or Base (no event)")
+    ap.add_argument("--case-id", default=None, help="libero_max: the case the scene must be")
     ap.add_argument("--socket", required=True)
     ap.add_argument("--agent-key-file", required=True)
     ap.add_argument("--admin-key-file", required=True)
     a = ap.parse_args(argv)
-    if a.benchmark == "libero_max":  # --task is the index into benchmarks/v1/libero_max100.json
+    if a.benchmark == "libero_max":  # --task is the index into the case file (libero_max_env.load_case)
         from .libero_max_env import LiberoMaxReality
 
-        env = LiberoMaxReality(int(a.task), a.max_arm, a.img_hw, a.max_steps)
+        env = LiberoMaxReality(int(a.task), a.max_arm, a.img_hw, a.max_steps, case_id=a.case_id)
     elif a.benchmark == "robocasa":
         from .robocasa_env import RoboCasaReality
 

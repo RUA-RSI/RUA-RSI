@@ -164,7 +164,7 @@ def _sandboxed_evaluation(a: argparse.Namespace, *, timeout: int = 900,
     env.update({k: v for k, v in (env_overrides or {}).items() if k in keep})
     env.update(PYTHONPATH=str(package.parent), PYTHONDONTWRITEBYTECODE="1", XDG_CACHE_HOME="/tmp/.cache",
                NUMBA_CACHE_DIR="/tmp/.numba")
-    with tempfile.TemporaryDirectory(prefix="wrsi_selector_sandbox_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="rua_selector_sandbox_") as tmp:
         prefix = sb.prefix(Path(tmp), ro_binds=binds)
         # Offline policy evaluation never needs network access. Re-set PYTHONPATH after default benchmark scrubbing.
         prefix = prefix[:1] + ["--unshare-net"] + prefix[1:-1] + ["--setenv", "PYTHONPATH", env["PYTHONPATH"], "--"]
@@ -201,7 +201,7 @@ def _evaluate_one(a: argparse.Namespace) -> None:
     robot = SE3Robot(io, json.loads((plan / "frames" / "topdown_t0_calib.json").read_text()), budget, speed=options["speed"])
     metrics = CommandMetrics(io, options["seconds_per_command"])
     io.command = metrics.command
-    tmp = Path(tempfile.mkdtemp(prefix="wrsi_sel_"))
+    tmp = Path(tempfile.mkdtemp(prefix="rua_sel_"))
     shutil.copytree(plan, tmp / "ws", ignore=COPY_IGNORE)
     os.chdir(tmp / "ws")
     sys.path = [str(tmp / "ws")] + [x for x in sys.path if Path(x).resolve() not in (plan, world)]

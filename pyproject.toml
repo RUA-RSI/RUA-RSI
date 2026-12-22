@@ -6,6 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "rua_rsi"
 version = "0.0.1"
 description = "RUA-RSI: robot-use agents that build worlds to recursively improve themselves"
+readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "pillow>=10", "pyyaml>=6"]
 
@@ -13,6 +15,11 @@ dependencies = ["numpy>=1.26", "pillow>=10", "pyyaml>=6"]
 # LIBERO itself is installed from source by scripts/setup_env.sh
 libero = ["mujoco==3.3.0", "robosuite==1.4.0", "bddl==1.0.1", "gym==0.25.2", "imageio[ffmpeg]", "torch"]
 dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://RUA-RSI.github.io"
+Paper = "https://RUA-RSI.github.io/assets/RUA-RSI.pdf"
+Blog = "https://yunbeizhang.github.io/RUA-RSI/"
 
 [project.scripts]
 rua-rsi = "rua_rsi.cli:main"

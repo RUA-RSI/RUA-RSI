@@ -39,7 +39,7 @@ HANDOVER_FILES = ("harness.md", "contract.md", "goal.json", "notes.md", "scene.x
 def start_server(env: dict, run_dir: Path) -> tuple[subprocess.Popen, str, Path]:
     keys = run_dir / "keys"; keys.mkdir(parents=True, exist_ok=True); os.chmod(keys, 0o700)
     (keys / "agent.key").write_bytes(secrets.token_bytes(32)); (keys / "admin.key").write_bytes(secrets.token_bytes(32))
-    sock = os.path.join(tempfile.gettempdir(), f"wrsi_franka_{secrets.token_hex(4)}.sock")
+    sock = os.path.join(tempfile.gettempdir(), f"rua_franka_{secrets.token_hex(4)}.sock")
     cmd = [sys.executable, "-m", "rua_rsi.reality.server", "--benchmark", "franka_station", "--suite", "station", "--socket", sock,
            "--agent-key-file", str(keys / "agent.key"), "--admin-key-file", str(keys / "admin.key")]
     log = open(run_dir / "server.log", "w")

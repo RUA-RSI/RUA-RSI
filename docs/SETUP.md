@@ -17,9 +17,14 @@ python -m pytest -q tests                       # offline tests
 | LIBERO | `libero` | `agentview`, `wrist` (with depth) | nothing (installed by `setup_env.sh`) |
 | LIBERO-PRO | `libero_pro` | same | a checkout in `<workdir>/LIBERO-PRO`, or `RUA_RSI_LIBERO_PRO_ROOT` |
 | LIBERO-Plus | `libero_plus` | same | a checkout in `<workdir>/LIBERO-plus`, or `RUA_RSI_LIBERO_PLUS_ROOT`; apply `patches/libero_plus_numpy2_fog.patch` |
-| LIBERO-MAX | `libero_max` | same; objects move during the task | `RUA_RSI_LIBERO_MAX_ROOT`, and `RUA_RSI_LIBERO_MAX_CASES` = the case file the scenes index into (e.g. `benchmarks/v1/libero_max100c.json`) |
+| LIBERO-MAX | `libero_max` | same; objects move during the task | a checkout in `<workdir>/LIBERO-MAX`, or `RUA_RSI_LIBERO_MAX_ROOT`, next to LIBERO-Plus and the LIBERO-PRO version it pins (`<workdir>/LIBERO-PRO-max`, or `RUA_RSI_LIBERO_PRO_MAX_ROOT`). For one scene typed by hand, `RUA_RSI_LIBERO_MAX_CASES` names the file `--task` counts in |
 | RoboCasa365 | `robocasa` | four, with depth; a mobile base | `RUA_RSI_ROBOCASA_PYTHON`: a separate venv with robosuite 1.5 and robocasa (and its kitchen assets); `RUA_RSI_RC_PRACTICE_PYTHON` (the same interpreter) runs RoboCasa's own PandaOmron in the agent's world |
 | RoboDojo | (its own driver) | a head and two wrist cameras | Isaac Sim on a Windows machine driven from WSL: `RUA_RSI_RD_WIN` (the Windows-side folder with the RoboDojo checkout, its venv and the runs), `RUA_RSI_RD_GPU`, `RUA_RSI_PLANNER_GPU`; `rua_rsi/robodojo/sync_win.sh` copies the Windows-side pieces into the checkout |
+
+LIBERO-PRO, LIBERO-Plus and LIBERO-MAX's LIBERO-PRO each read their paths from their own LIBERO config folder:
+`<workdir>/.libero_pro`, `.libero_plus` and `.libero_pro_max`, each with a `config.yaml` like the one `setup_env.sh` writes to
+`<workdir>/.libero`, pointing into that checkout. LIBERO-Plus's sensor-noise scenes need ImageMagick (`RUA_RSI_MAGICK_HOME` when
+it is not installed system-wide).
 
 Each benchmark runs in its own process (and, for RoboCasa365, its own Python). The agent reaches it only through a
 socket with the agent key: `observe()`, `state()`, `move_to(xyz, yaw)`, `move_delta`, `open_gripper()`,

@@ -13,12 +13,12 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from .. import settings
 from ..perception import point_cloud
 
 
@@ -168,8 +168,8 @@ def build_world_xml(frames: Path, tag: str = "t0") -> tuple[str, dict]:
         rel = np.asarray(wc["pos"]) - eef
         wrist_xml = f'<camera name="wrist" pos="{_vec(rel)}" xyaxes="{_xyaxes(wc["rot"])}" fovy="{_f(wc["fovy_deg"])}"/>'
 
-    # the gripper: rounds 1-6 template by default; RUA_RSI_SIM_GRIPPER=panda writes the measured Panda hand (see SimRobot)
-    if os.environ.get("RUA_RSI_SIM_GRIPPER") == "panda":
+    # the gripper: the measured Panda hand by default, RUA_RSI_SIM_GRIPPER=template the older one (see SimRobot)
+    if settings.sim_profile()["RUA_RSI_SIM_GRIPPER"] == "panda":
         robot_xml = f"""    <!-- ROBOT: floating parallel gripper with the real Panda hand's contact geometry (measured in reality, relative to
          ee_site = eef_pos): finger contact faces 1.8 cm wide spanning 0.95 cm below to 1.2 cm above ee_site, the hand's
          underside 3.0 cm above ee_site and 20 cm wide (across the fingers), 20 N finger force. -->

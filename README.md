@@ -5,7 +5,7 @@ Yunhao Luo<sup>4</sup>, Jihun Hamm<sup>1</sup>, Nuno Vasconcelos<sup>2</sup>
 
 <sup>1</sup>Tulane &nbsp;&nbsp; <sup>2</sup>UCSD &nbsp;&nbsp; <sup>3</sup>UNC &nbsp;&nbsp; <sup>4</sup>UMich
 
-**[Project page](https://rua-rsi.github.io)** &nbsp;·&nbsp; **[Paper](https://rua-rsi.github.io/assets/RUA-RSI.pdf)** &nbsp;·&nbsp; **[Blog](https://yunbeizhang.github.io/rua-rsi/)** &nbsp;·&nbsp; arXiv (coming soon)
+**[Project page](https://RUA-RSI.github.io)** &nbsp;·&nbsp; **[Paper](https://RUA-RSI.github.io/assets/RUA-RSI.pdf)** &nbsp;·&nbsp; **[Blog](https://yunbeizhang.github.io/RUA-RSI/)** &nbsp;·&nbsp; arXiv (coming soon)
 
 ![RUA-RSI](assets/teaser.jpg)
 
@@ -40,10 +40,10 @@ sandbox and reaches the robot through a socket.
 ## Install
 
 ```bash
-git clone https://github.com/RUA-RSI/RUA_RSI.git
-bash RUA_RSI/scripts/setup_env.sh /path/to/workdir   # a venv with LIBERO (robosuite 1.4, MuJoCo 3.3) and this package
+git clone https://github.com/RUA-RSI/RUA-RSI.git
+bash RUA-RSI/scripts/setup_env.sh /path/to/workdir   # a venv with LIBERO (robosuite 1.4, MuJoCo 3.3) and this package
 source /path/to/workdir/rua_rsi_env.sh
-python -m pytest -q RUA_RSI/tests                    # offline tests: no simulator downloads, no credentials
+python -m pytest -q RUA-RSI/tests                    # offline tests: no simulator downloads, no credentials
 ```
 
 The agents are the Claude Code CLI (`--backend claude`) and the Codex CLI (`--backend codex`), with a subscription
@@ -57,7 +57,7 @@ LIBERO-PRO, LIBERO-Plus, LIBERO-MAX, RoboCasa365 and RoboDojo each need their ow
 One held-out LIBERO-MAX scene with each method:
 
 ```bash
-export RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json
+export RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json   # the scene file that --task counts in
 S="--benchmark libero_max --task 0 --backend claude --auth bedrock"
 rua-rsi run $S --mode direct   --timeout-min 20                 # Direct: a program written once from the frames
 rua-rsi run $S --mode online   --timeout-min 40                 # Online: a live agent, no rehearsal
@@ -74,7 +74,7 @@ Many scenes and methods at once, from a spec:
 ```bash
 rua-rsi batch --spec configs/smoke/libero_bedrock.yaml --gpus 0-3 --jobs-per-gpu 2 --out runs/smoke
 python scripts/batch_status.py runs/smoke        # one line per job
-python scripts/analyze_batch.py runs/smoke       # success by method and task, and the failure kinds
+python scripts/analyze_batch.py runs/smoke       # success, time and cost by method, and where runs fail
 ```
 
 ## Reproducing the paper
@@ -121,9 +121,15 @@ real_robot/          the per-task harnesses and run scripts of the two physical 
   author = {Zhang, Yunbei and Li, Yijiang and Wang, Janet and Yang, Yue and
             Meng, Peilin and Luo, Yunhao and Hamm, Jihun and Vasconcelos, Nuno},
   year   = {2026},
-  url    = {https://rua-rsi.github.io}
+  url    = {https://RUA-RSI.github.io}
 }
 ```
+
+## License
+
+The code is under the [MIT license](LICENSE). Third-party parts keep their own licenses, next to the files: the Franka FR3
+and Panda hand models (`rua_rsi/franka/assets/fr3/`, Apache 2.0), the YAM arm model (`rua_rsi/se3/assets/yam_station/`,
+MIT), and RoboDojo's ARX X5 model and motion planner (`rua_rsi/robodojo/x5/`, MIT).
 
 ## Acknowledgements
 

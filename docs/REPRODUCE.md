@@ -11,11 +11,14 @@ The sets in `benchmarks/v1/` were drawn by `scripts/sample_libero_max.py`, `scri
 (`libero_max100.json`, `libero_pro80.json`, `libero_plus112.json`) share no scene with them.
 
 ```bash
-export RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json     # for LIBERO-MAX specs: the case file they index into
 rua-rsi batch --spec configs/libero/heldout_max100c_opus.yaml --gpus 0-7 --jobs-per-gpu 2 --out runs/heldout_max100c_opus
 rua-rsi batch --spec ... --out runs/heldout_max100c_opus --resume    # keep finished runs, rerun interrupted ones
-python scripts/analyze_batch.py runs/heldout_max100c_opus             # success by arm and task, failure kinds
+python scripts/analyze_batch.py runs/heldout_max100c_opus             # success, time and cost by method, failure kinds
 ```
+
+`summary.md` in the batch folder has one row per run, with the time of each stage and the cost of both. The scene sets name
+their LIBERO-MAX cases, and a scene that loads as another case stops with an error, so
+`RUA_RSI_LIBERO_MAX_CASES` is only needed for a single run typed by hand.
 
 | Specs | Scenes | Methods |
 | --- | --- | --- |
@@ -58,6 +61,10 @@ RUA_RSI_META_PROPOSER_PROMPT=meta_proposer_libero.md python -m rua_rsi.meta.evol
     --train meta_train/libero_dev_train --val meta_train/libero_dev_val --seed-from meta/frozen/libero_opus_worlds_v3 \
     --out runs/meta_libero --iterations 10 --candidates 2 --backend claude --auth bedrock --model us.anthropic.claude-opus-5-5
 ```
+
+A second model reviews every change for content that is specific to the training tasks: give its key in
+`RUA_RSI_CRITIC_API_KEY` (Gemini by default, `RUA_RSI_CRITIC_MODEL` and `RUA_RSI_CRITIC_ENDPOINT` for another), or pass
+`--no-critic`. Each version's `meta.json` says whether it was reviewed.
 
 `meta/frozen/libero_opus_worlds_v3` was evolved first in worlds the agent built from development scenes
 (`--benchmark sim`), and `meta/frozen/libero_opus_v9` is the version selected on validation. The RoboCasa365 harnesses

@@ -1,6 +1,6 @@
 """Second round of held-out sets (written 10-25; outcome-blind, metadata only), disjoint from every earlier set.
 
-    python scripts/make_test_sets_1025.py --plus-classification <LIBERO-plus>/libero/libero/benchmark/task_classification.json \
+    python scripts/make_test_sets_round2.py --plus-classification <LIBERO-plus>/libero/libero/benchmark/task_classification.json \
         --max-lite <LIBERO-MAX>/benchmark/lite/libero_max_lite.json
 
   libero_max_lite_rest500  LIBERO-MAX Lite: the 500 cases in none of libero_max100 / 100b / 100c, so that the four

@@ -43,8 +43,13 @@ def _key() -> str | None:
     return None
 
 
+def has_key() -> bool:
+    return _key() is not None
+
+
 def critique(diff: str, model: str | None = None, endpoint: str | None = None, timeout: float = 600.0) -> dict:
-    """Return {"flags": [...], "ok": bool, "error": str | None}. Never raises: a critic failure lets the proposal through."""
+    """Return {"flags": [...], "ok": bool, "error": str | None}. Never raises: a failed call lets the proposal through, and the
+    caller writes it to the log and to the version's meta.json (``critic``)."""
     model = model or os.environ.get("RUA_RSI_CRITIC_MODEL", "gemini-4-argon")
     endpoint = (endpoint or os.environ.get("RUA_RSI_CRITIC_ENDPOINT", "https://generativelanguage.googleapis.com/v1beta/openai")).rstrip("/")
     key = _key()

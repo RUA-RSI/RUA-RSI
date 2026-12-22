@@ -30,9 +30,9 @@ FINGER_OPEN = 0.04
 # (scripts/measure_gripper.py): the finger contact surface (rubber pad plus the flush fingertip below it) spans
 # z = -0.0095 .. +0.012 m and is 1.8 cm wide; the hand's underside is 0.030 m above eef_pos and 0.20 m wide;
 # fingers close under a 20 N limit (kp 1000, damping 100, armature 1) and the command is ramped by 0.005 m per finger
-# per control step, so a full close takes ~8 steps. The world template up to round 6 had 5.6 cm tall pads reaching
-# 0.2 cm below eef_pos, a hand 5.6 cm up, and 40 N fingers; RUA_RSI_SIM_GRIPPER=panda applies the measured values
-# to any world at load time (geoms are matched by the required finger joint names, so agent edits do not matter).
+# per control step, so a full close takes ~8 steps. The measured values are applied to any world at load time (geoms are
+# matched by the required finger joint names, so agent edits do not matter); RUA_RSI_SIM_GRIPPER=template keeps the
+# world's own gripper (an older template: 5.6 cm tall pads, a hand 5.6 cm up, 40 N fingers).
 PANDA_GRIPPER = {
     "pad_half": (0.009, 0.004, 0.01075), "pad_z": 0.00125, "pad_friction": (2.0, 0.05, 0.0001), "pad_solref": (0.01, 0.5),
     "hand_half": (0.0185, 0.100, 0.0465), "hand_z": 0.0765,
@@ -45,6 +45,7 @@ REAL_OBJECT_MASS_CAP = 0.08  # kg; LIBERO's objects weigh 5-140 g, agents often 
 # action for translation, saturating for rotation; the rate builds up over a few steps (the kernels: fraction of the
 # steady rate reached k steps after the action changed), and the hand coasts on after the action stops (the same kernel
 # applied to the change back to zero). Translation and rotation are in the base frame; rotation axes roll, pitch, yaw.
+# LIBERO's controller was not measured: in worlds of LIBERO scenes these gains are an approximation.
 RAW_POS_GAIN = (0.01286, 0.01296, 0.01231)   # m per step per unit action, base x / y / z
 RAW_POS_KERNEL = (0.424, 0.793, 0.884, 0.924, 0.947, 0.964, 0.975, 0.984, 0.991, 0.996)
 RAW_ROT_GAIN = (  # rad per step per unit action at |action| = 0.1, 0.25, 0.5, 1.0 (roll, pitch, yaw)
@@ -196,8 +197,8 @@ class SimRobot:
         self.xml_path = Path(xml_path)
         self.model = mujoco.MjModel.from_xml_path(str(self.xml_path))
         self.data = mujoco.MjData(self.model)
-        self.profile = {"gripper": os.environ.get("RUA_RSI_SIM_GRIPPER", "template"),
-                        "mass": os.environ.get("RUA_RSI_SIM_MASS", "as_built"),
+        profile = settings.sim_profile()   # the same defaults with and without the agent's ./py
+        self.profile = {"gripper": profile["RUA_RSI_SIM_GRIPPER"], "mass": profile["RUA_RSI_SIM_MASS"],
                         "timing": settings.sim_timing()}
         self._ramp = 0.0
         if self.profile["gripper"] == "panda":
@@ -209,7 +210,7 @@ class SimRobot:
         # RUA_RSI_SIM_ARM=compliant: the real arm is force-limited (OSC), so a blocked gripper stops instead of being
         # driven into the table or an object by the stiff mocap weld: the mocap target may lead the hand by at most 2 cm
         # (more than one control step of free motion, 1.6 cm), which bounds the weld force on an obstacle.
-        self.profile["arm"] = os.environ.get("RUA_RSI_SIM_ARM", "rigid")
+        self.profile["arm"] = profile["RUA_RSI_SIM_ARM"]
         self._arm_lead = 0.02 if self.profile["arm"] == "compliant" else None
         self._gripper_body = self.model.body("gripper").id if self._arm_lead is not None else -1
         self.img_hw = img_hw

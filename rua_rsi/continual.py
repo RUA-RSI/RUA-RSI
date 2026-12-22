@@ -168,7 +168,8 @@ def run_continual(scenarios: list[dict[str, Any]], agent: AgentSpec, out: Path, 
             continue
         cur = cdir / f"state_v{k - 1}"
         task = TaskSpec(sc["suite"], int(sc["task"]), int(sc.get("init", 0)), int(sc.get("seed", 0)),
-                        img_hw=int(sc.get("img_hw", 512)), max_steps=sc.get("max_steps"), benchmark=sc.get("benchmark", "libero"))
+                        img_hw=int(sc.get("img_hw", 512)), max_steps=sc.get("max_steps"), benchmark=sc.get("benchmark", "libero"),
+                        case_id=sc.get("case_id"))
         t0 = time.time()
         res: dict[str, Any] = {}
         for attempt in range(3):

@@ -1,6 +1,5 @@
 # GPT-6 Astra (Codex on Amazon Bedrock) on held-out LIBERO-MAX 100c. RUA-RSI-Meta uses the Meta Harness evolved with
 # Claude Opus 5.5, unchanged. Direct (20 min), RUA-RSI and RUA-RSI-Meta (40 min stage 1 + 30 min live).
-# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json.
 name: astra_max100c
 defaults: {img_hw: 512, backend: codex, auth: bedrock, model: openai.gpt-6-astra}
 limits: {codex: 12}

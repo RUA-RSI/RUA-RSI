@@ -15,12 +15,12 @@ while tmux has-session -t rd_win 2>/dev/null || tmux has-session -t rd_drv 2>/de
 run_mode() {  # <mode> <name> <wait_min> <driver args...>
   local mode=$1 name=$2 wait=$3; shift 3
   mkdir -p runs/$name
-  (cd RUA_RSI && python -u -m rua_rsi.robodojo.driver --run-root $WIN/runs/$name --out ~/project/rua_rsi/runs/$name \
+  (cd RUA-RSI && python -u -m rua_rsi.robodojo.driver --run-root $WIN/runs/$name --out ~/project/rua_rsi/runs/$name \
      --backend claude --auth subscription --model claude-opus-5-5 --mode $mode --idle-exit-min 900 --max-weekly 0.85 "$@" \
      >> ../logs/$name.driver.log 2>&1) &
   local drv=$!
   for t in $tasks; do
-    bash RUA_RSI/rua_rsi/robodojo/run_win.sh $t 0 $eps $name $wait >> logs/$name.win.log 2>&1
+    bash RUA-RSI/rua_rsi/robodojo/run_win.sh $t 0 $eps $name $wait >> logs/$name.win.log 2>&1
     echo "[win] $t exit $?" >> logs/$name.win.log
   done
   sleep 60; kill $drv 2>/dev/null; wait $drv 2>/dev/null

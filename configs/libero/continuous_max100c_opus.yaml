@@ -1,6 +1,5 @@
 # RUA-RSI-Continuous on held-out LIBERO-MAX 100c: four sequences of 25 scenes (benchmarks/cont/max100c_c*.json), each
 # run once from an empty general layer and once from the Meta Harness. Claude Opus 5.5, 40 min stage 1 + 30 min live.
-# Run with RUA_RSI_LIBERO_MAX_CASES=benchmarks/v1/libero_max100c.json.
 name: continuous_max100c_opus
 defaults: {img_hw: 512, backend: claude, auth: bedrock, model: us.anthropic.claude-opus-5-5}
 limits: {claude: 8}
