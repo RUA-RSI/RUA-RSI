@@ -1,9 +1,9 @@
 # RUA-RSI: Robot-Use Agents That Build Worlds to Recursively Improve Themselves
 
-Yunbei Zhang<sup>1</sup>, Janet Wang<sup>1</sup>, Yue Yang<sup>2</sup>, Peilin Meng<sup>3</sup>, Yunhao Luo<sup>3</sup>,
-Jihun Hamm<sup>1</sup>, Nuno Vasconcelos<sup>4</sup>, Yijiang Li<sup>4</sup>
+Yunbei Zhang<sup>1\*†</sup>, Janet Wang<sup>1\*</sup>, Yue Yang<sup>2</sup>, Peilin Meng<sup>3</sup>, Yunhao Luo<sup>3</sup>,
+Jihun Hamm<sup>1</sup>, Nuno Vasconcelos<sup>4</sup>, Yijiang Li<sup>4†</sup>
 
-<sup>1</sup>Tulane &nbsp;&nbsp; <sup>2</sup>UNC &nbsp;&nbsp; <sup>3</sup>UMich &nbsp;&nbsp; <sup>4</sup>UCSD
+<sup>1</sup>Tulane &nbsp;&nbsp; <sup>2</sup>UNC &nbsp;&nbsp; <sup>3</sup>UMich &nbsp;&nbsp; <sup>4</sup>UCSD &nbsp;&nbsp;&nbsp;&nbsp; <sup>\*</sup>Equal contribution &nbsp;&nbsp; <sup>†</sup>Co-corresponding authors
 
 **[Project page](https://RUA-RSI.github.io)** &nbsp;·&nbsp; **[Paper](https://RUA-RSI.github.io/assets/RUA-RSI.pdf)** &nbsp;·&nbsp; **[Blog](https://yunbeizhang.github.io/RUA-RSI/)** &nbsp;·&nbsp; arXiv (coming soon)
 
