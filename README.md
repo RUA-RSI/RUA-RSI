@@ -1,9 +1,9 @@
 # RUA-RSI: Robot-Use Agents That Build Worlds to Recursively Improve Themselves
 
-Yunbei Zhang<sup>1</sup>, Yijiang Li<sup>2</sup>, Janet Wang<sup>1</sup>, Yue Yang<sup>3</sup>, Peilin Meng<sup>4</sup>,
-Yunhao Luo<sup>4</sup>, Jihun Hamm<sup>1</sup>, Nuno Vasconcelos<sup>2</sup>
+Yunbei Zhang<sup>1</sup>, Janet Wang<sup>1</sup>, Yue Yang<sup>2</sup>, Peilin Meng<sup>3</sup>, Yunhao Luo<sup>3</sup>,
+Jihun Hamm<sup>1</sup>, Nuno Vasconcelos<sup>4</sup>, Yijiang Li<sup>4</sup>
 
-<sup>1</sup>Tulane &nbsp;&nbsp; <sup>2</sup>UCSD &nbsp;&nbsp; <sup>3</sup>UNC &nbsp;&nbsp; <sup>4</sup>UMich
+<sup>1</sup>Tulane &nbsp;&nbsp; <sup>2</sup>UNC &nbsp;&nbsp; <sup>3</sup>UMich &nbsp;&nbsp; <sup>4</sup>UCSD
 
 **[Project page](https://RUA-RSI.github.io)** &nbsp;·&nbsp; **[Paper](https://RUA-RSI.github.io/assets/RUA-RSI.pdf)** &nbsp;·&nbsp; **[Blog](https://yunbeizhang.github.io/RUA-RSI/)** &nbsp;·&nbsp; arXiv (coming soon)
 
@@ -126,8 +126,8 @@ real_robot/          the per-task harnesses and run scripts of the two physical 
 ```bibtex
 @misc{zhang2026ruarsi,
   title  = {RUA-RSI: Robot-Use Agents That Build Worlds to Recursively Improve Themselves},
-  author = {Zhang, Yunbei and Li, Yijiang and Wang, Janet and Yang, Yue and
-            Meng, Peilin and Luo, Yunhao and Hamm, Jihun and Vasconcelos, Nuno},
+  author = {Zhang, Yunbei and Wang, Janet and Yang, Yue and Meng, Peilin and
+            Luo, Yunhao and Hamm, Jihun and Vasconcelos, Nuno and Li, Yijiang},
   year   = {2026},
   url    = {https://RUA-RSI.github.io}
 }
