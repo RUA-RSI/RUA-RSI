@@ -89,6 +89,105 @@ REHEARSAL = {"timings": {"agent_s": 300.0, "evolve_s": 900.0, "total_s": 1300.0}
              "agent_result_evolve": {"ok": True, "cost_usd": 2.5, "usage": {"input_tokens": 100, "cache_read_input_tokens": 50, "output_tokens": 40}}}
 
 
+def test_chain_scene_cannot_share_an_output_with_a_regular_job() -> None:
+    spec = _spec()
+    spec["jobs"][0]["arm"] = "cont"
+    with pytest.raises(ValueError, match="unique"):
+        batch.expand_jobs(spec)
+
+
+def test_batch_reports_only_finished_chain_scenes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from types import SimpleNamespace
+
+    spec = _spec()
+    spec["jobs"] = [{"name": "solo", "mode": "direct", "backend": "claude"}]
+    path, out = tmp_path / "spec.json", tmp_path / "out"
+    path.write_text(json.dumps(spec))
+    scenes = batch.expand_jobs(spec)[0]["chain_scenarios"]
+    first, second = (sc["name"] for sc in scenes)
+    launches: list[str] = []
+
+    def start(cmd, **_kwargs):
+        launches.append(cmd[3])
+        if cmd[3] == "run":
+            _result(out / "solo", "direct")
+            return SimpleNamespace(poll=lambda: 0, returncode=0)
+        k = launches.count("chain")
+        name = scenes[k - 1]["name"]
+        run = out / name / "run_x"
+        live = {"ok": True, "cost_usd": k, "usage": {"input_tokens": 10 * k}}
+        _result(out / name, "rsi_cont3", success=k == 1, success_at_end=k == 1, agent_result=live, **REHEARSAL)
+        with (out / "_chains" / "c" / "chain.jsonl").open("a") as log:
+            log.write(json.dumps({"k": k, "name": name, "run_dir": str(run), "wall_s": 1300.0 + k, "success": k == 1}) + "\n")
+        # Stop after the first completed scene. Resume continues at the next one.
+        rc = 1 if k == 1 else 0
+        return SimpleNamespace(poll=lambda: rc, returncode=rc)
+
+    monkeypatch.setattr(batch, "subprocess", SimpleNamespace(Popen=start, STDOUT=-2))
+    monkeypatch.setattr(batch, "_gpus_full", set)
+    monkeypatch.delenv("RUA_RSI_PAUSE_FILE", raising=False)
+    rows = batch.run_batch(path, ["0"], out, poll_s=0)
+    assert [r["name"] for r in rows] == [first, "solo"]
+    assert rows[0]["returncode"] is None and rows[0]["cost_total_usd"] == 3.5
+    assert batch.rebuild_report(out) == rows
+
+    rows = batch.run_batch(path, ["1"], out, poll_s=0, resume=True)
+    assert [(r["name"], r["success"], r["gpu"]) for r in rows] == [
+        (first, True, "0"), (second, False, "1"), ("solo", True, "0")]
+    assert [r["wall_s"] for r in rows[:2]] == [1301.0, 1302.0]
+    assert [(r["cost_total_usd"], r["input_tokens"]) for r in rows[:2]] == [(3.5, 10), (4.5, 20)]
+    assert rows[1]["agent_ok"] and rows[1]["rehearsed_ok"] and not rows[1]["success"]
+    assert batch.run_batch(path, ["2"], out, poll_s=0, resume=True) == rows
+    assert batch.rebuild_report(out) == rows
+    assert launches == ["chain", "run", "chain"]
+    assert json.loads((out / "summary.json").read_text()) == rows
+    assert (out / "summary.md").read_text().endswith("2/3 succeeded.\n")
+
+    # A mismatched resume must leave the original report rebuildable.
+    saved = (out / "spec.yaml").read_bytes()
+    spec["chains"][0]["arm"] = "different"
+    path.write_text(json.dumps(spec))
+    with pytest.raises(ValueError, match="unexpected scene"):
+        batch.run_batch(path, ["2"], out, poll_s=0, resume=True)
+    assert (out / "spec.yaml").read_bytes() == saved
+    assert batch.rebuild_report(out) == rows
+
+
+def test_chain_report_uses_recorded_run_unless_reconciled(tmp_path: Path) -> None:
+    import os
+
+    spec = {**_spec(), "jobs": []}
+    (tmp_path / "spec.yaml").write_text(json.dumps(spec))
+    first, second = (s["name"] for s in batch.expand_jobs(spec)[0]["chain_scenarios"])
+    log = tmp_path / "_chains" / "c" / "chain.jsonl"
+    log.parent.mkdir(parents=True)
+    job = tmp_path / first
+    _result(job, "rsi_cont3", success=False, success_at_end=False, **REHEARSAL)
+    run = job / "run_x"
+    record = {"k": 1, "name": first, "run_dir": str(run), "wall_s": 1335, "success": False,
+              "cost_evolve_usd": 2.5, "cost_live_usd": 1.0}
+    log.write_text(json.dumps(record) + "\n")
+    # An interrupted attempt can leave files for both a retry and an unconfirmed scene.
+    _result(tmp_path / second, "rsi_cont3")
+    other = job / "other"
+    other.mkdir()
+    (other / "result.json").write_text(json.dumps({"success": True}))
+    os.utime(run / "result.json", (1, 1))
+    [row] = batch.rebuild_report(tmp_path)
+    assert row["name"] == first and row["success"] is False and row["cost_total_usd"] == 3.5
+    (run / "result.json").rename(run / "archived.json")
+    [row] = batch.rebuild_report(tmp_path)
+    assert row["status"] == "no_result" and row["success"] is False and row["cost_total_usd"] == 3.5
+
+    pointer = job / "canonical_result.json"
+    pointer.write_text(json.dumps({"path": "other/result.json"}))
+    [row] = batch.rebuild_report(tmp_path)
+    assert row["success"] is True and row["wall_s"] is None
+    pointer.write_text(json.dumps({"path": "missing/result.json"}))
+    with pytest.raises(ValueError, match="invalid canonical result"):
+        batch.rebuild_report(tmp_path)
+
+
 def test_summary_counts_the_rehearsal_and_the_live_stage(tmp_path: Path) -> None:
     _result(tmp_path / "a", "rsi", **REHEARSAL)
     _result(tmp_path / "b", "online")

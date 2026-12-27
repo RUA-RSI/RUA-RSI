@@ -141,6 +141,12 @@ def expand_jobs(spec: dict[str, Any]) -> list[dict[str, Any]]:
     names = [j["name"] for j in jobs]
     if len(set(names)) != len(names):
         raise ValueError(f"job names must be unique: {names}")
+    outputs: set[str] = set()
+    for job in jobs:
+        for scene in job.get("chain_scenarios", [job]):
+            if scene["name"] in outputs:
+                raise ValueError(f"scene output names must be unique: {scene['name']}")
+            outputs.add(scene["name"])
     return jobs
 
 
@@ -187,7 +193,7 @@ def _audit(result: dict[str, Any]) -> int:
     return len(audit_agent_log([run_dir / f"agent_events{x}.jsonl" for x in ("_evolve", "")], [str(run_dir / "workspace"), str(run_dir), "/workspace"]))
 
 
-def latest_result(job_dir: Path) -> dict[str, Any] | None:
+def _canonical_result(job_dir: Path) -> tuple[Path, dict[str, Any]] | None:
     pointer = job_dir / "canonical_result.json"
     if pointer.exists() or pointer.is_symlink():
         try:
@@ -202,9 +208,16 @@ def latest_result(job_dir: Path) -> dict[str, Any] | None:
             result = json.loads(target.read_text())
             if not isinstance(result, dict):
                 raise ValueError("target must contain a result object")
-            return result
+            return target, result
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"invalid canonical result pointer: {pointer}") from exc
+    return None
+
+
+def latest_result(job_dir: Path) -> dict[str, Any] | None:
+    canonical = _canonical_result(job_dir)
+    if canonical is not None:
+        return canonical[1]
     results = sorted(job_dir.rglob("result.json"), key=lambda p: p.stat().st_mtime) if job_dir.exists() else []
     return json.loads(results[-1].read_text()) if results else None
 
@@ -240,9 +253,13 @@ def summarize(job: dict[str, Any], job_dir: Path, returncode: int | None, wall_s
     """One row of summary.json. ``agent_*``, ``*_tokens`` and ``cost_usd`` are the live stage (the only stage of Direct and
     Online), ``evolve_*`` is stage 1, the rehearsal, and ``cost_total_usd`` is both. The world and dry-run fields come from
     the stage that built the world."""
+    return _summary_row(job, latest_result(job_dir), returncode, wall_s)
+
+
+def _summary_row(job: dict[str, Any], r: dict[str, Any] | None, returncode: int | None,
+                 wall_s: float | None) -> dict[str, Any]:
     row: dict[str, Any] = {k: job.get(k) for k in ("name", "backend", "mode", "img_hw", "benchmark", "suite", "task", "init")}
-    row.update(gpu=job.get("_gpu"), returncode=returncode, wall_s=round(wall_s, 1))
-    r = latest_result(job_dir)
+    row.update(gpu=job.get("_gpu"), returncode=returncode, wall_s=round(wall_s, 1) if wall_s is not None else None)
     if r is None:
         row["status"] = "no_result"
         return row
@@ -289,6 +306,47 @@ def summarize(job: dict[str, Any], job_dir: Path, returncode: int | None, wall_s
         run_dir=r.get("run_dir"),
     )
     return row
+
+
+def _chain_rows(job: dict[str, Any], out: Path, previous: dict[str, dict[str, Any]], start: int = 0) -> list[dict[str, Any]]:
+    """Only entries appended by run_continual are complete, including after a worker error."""
+    log = out / "_chains" / job["name"] / "chain.jsonl"
+    rows: list[dict[str, Any]] = []
+    if not log.exists():
+        return rows
+    scenes = job["chain_scenarios"]
+    for k, line in enumerate(log.read_text().splitlines()[start:], start + 1):
+        event = json.loads(line)
+        if k > len(scenes) or event["k"] != k or event["name"] != scenes[k - 1]["name"]:
+            raise ValueError(f"unexpected scene at {log}:{k}")
+        scene = {**job, "img_hw": job.get("img_hw", 512), **scenes[k - 1]}
+        name, run = scene["name"], Path(event["run_dir"])
+        prev = previous.get(name, {})
+        if "_gpu" not in scene and prev.get("run_dir") == event["run_dir"]:
+            scene["_gpu"] = prev.get("gpu")
+        # A copied batch may have moved. An unlogged retry may have a newer mtime.
+        job_dir = out / name
+        recorded = (job_dir / run.name / "result.json").resolve()
+        if not run.name or not recorded.is_relative_to(job_dir.resolve()):
+            raise ValueError(f"invalid chain run directory: {run}")
+        wall_s = event["wall_s"]
+        canonical = _canonical_result(job_dir)
+        if canonical is None:
+            result = json.loads(recorded.read_text()) if recorded.is_file() else None
+        else:
+            target, result = canonical
+            if target != recorded:
+                scene["_gpu"], wall_s = None, None
+        row = _summary_row(scene, result, None, wall_s)
+        if result is None:
+            # Preserve the logged verdict if the detailed result has been removed.
+            costs = [event[key] for key in ("cost_evolve_usd", "cost_live_usd") if event.get(key) is not None]
+            row.update(run_dir=str(run), model=scene.get("model"), success=event.get("success"),
+                       evolve_s=event.get("evolve_s"), agent_s=event.get("agent_s"),
+                       evolve_cost_usd=event.get("cost_evolve_usd"), cost_usd=event.get("cost_live_usd"),
+                       cost_total_usd=round(sum(costs), 6) if costs else None)
+        rows.append(row)
+    return rows
 
 
 def _fmt(v: Any) -> str:
@@ -365,16 +423,23 @@ def run_batch(spec_path: Path, gpus: list[str], out: Path | None = None, jobs_pe
     limits: dict[str, int] = spec.get("limits", {}) or {}
     gaps: dict[str, float] = spec.get("start_gap_s", {}) or {}
     out = Path(out or Path("runs") / f"batch_{name}_{time.strftime('%m%d_%H%M%S')}").resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "spec.yaml").write_text(Path(spec_path).read_text())
     queue = expand_jobs(spec)
-    order = {j["name"]: i for i, j in enumerate(queue)}
+    out.mkdir(parents=True, exist_ok=True)
+    order = {sc["name"]: i for i, j in enumerate(queue) for sc in j.get("chain_scenarios", [j])}
     capacity = {g: jobs_per_gpu for g in gpus}
     running: dict[str, tuple[subprocess.Popen, dict[str, Any], float, Any]] = {}
     rows: list[dict[str, Any]] = []
     last_start: dict[str, float] = defaultdict(float)
+    prev: dict[str, dict[str, Any]] = {}
+    if resume and (out / "summary.json").exists():
+        prev = {r["name"]: r for r in json.loads((out / "summary.json").read_text())}
+    for job in queue:
+        if "chain_scenarios" in job:  # run_continual always skips its recorded prefix
+            finished = _chain_rows(job, out, prev)
+            job["_reported"] = len(finished)
+            rows.extend(finished)
+    (out / "spec.yaml").write_text(Path(spec_path).read_text())
     if resume:
-        prev = {r["name"]: r for r in json.loads((out / "summary.json").read_text())} if (out / "summary.json").exists() else {}
         keep, retired = [], 0
         for job in queue:
             if "chain_scenarios" in job:  # chains resume themselves after their last finished scenario
@@ -433,9 +498,11 @@ def run_batch(spec_path: Path, gpus: list[str], out: Path | None = None, jobs_pe
                 log.close()
                 if "chain_scenarios" in job:
                     del running[jname]
-                    clog = out / "_chains" / jname / "chain.jsonl"
-                    n = len(clog.read_text().splitlines()) if clog.exists() else 0
+                    completed = _chain_rows(job, out, {}, job["_reported"])
+                    rows.extend(completed)
+                    n = job["_reported"] + len(completed)
                     print(f"[batch] done  chain {jname}: {n}/{len(job['chain_scenarios'])} scenarios, rc={proc.returncode}", flush=True)
+                    write_report(sorted(rows, key=lambda r: order.get(r["name"], 0)), out, name)
                     continue
                 row = summarize(job, out / jname, proc.returncode, time.time() - t0)
                 rows.append(row)
@@ -457,6 +524,9 @@ def rebuild_report(out: Path) -> list[dict[str, Any]]:
     prev = {r["name"]: r for r in json.loads((out / "summary.json").read_text())} if (out / "summary.json").exists() else {}
     rows = []
     for job in expand_jobs(spec):
+        if "chain_scenarios" in job:
+            rows.extend(_chain_rows(job, out, prev))
+            continue
         p = prev.get(job["name"], {})
         job["_gpu"] = p.get("gpu")
         rows.append(summarize(job, out / job["name"], p.get("returncode"), p.get("wall_s") or 0.0))
